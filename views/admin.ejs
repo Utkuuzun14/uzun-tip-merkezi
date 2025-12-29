@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yönetim Paneli | Uzun Tıp</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    :root { --primary: #2563eb; --primary-light: #eff6ff; --secondary: #64748b; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --bg-body: #f8fafc; --bg-card: #ffffff; --shadow: 0 4px 20px rgba(0,0,0,0.03); --sidebar-width: 280px; }
+    body { font-family: 'Outfit', sans-serif; margin: 0; background-color: var(--bg-body); display: flex; height: 100vh; color: #1e293b; overflow: hidden; }
+
+    .sidebar { width: var(--sidebar-width); background: var(--bg-card); display: flex; flex-direction: column; border-right: 1px solid #e2e8f0; z-index: 20; }
+    .sidebar-header { padding: 30px; font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #2563eb, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; }
+    .menu { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .menu-item { padding: 14px 20px; color: var(--secondary); text-decoration: none; border-radius: 12px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+    .menu-item:hover { background: var(--primary-light); color: var(--primary); transform: translateX(5px); }
+    .menu-item.active { background: var(--primary); color: white; box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4); }
+
+    .content-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
+    .top-bar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); height: 80px; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eef2f6; position: sticky; top: 0; z-index: 50; }
+    .top-left h1 { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin: 0; }
+    .top-left p { font-size: 0.85rem; color: #94a3b8; margin: 2px 0 0 0; }
+    .top-right { display: flex; align-items: center; gap: 20px; }
+
+    .nav-stats { display: flex; gap: 15px; margin-right: 10px; }
+    .nav-stat-item { background: #f8fafc; padding: 8px 15px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; color: #475569; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px; }
+    .nav-stat-item i { color: var(--primary); }
+    .nav-stat-online { border-color: var(--success); color: var(--success); background: #ecfdf5; }
+    .nav-stat-online i { color: var(--success); animation: pulse-green 2s infinite; }
+    @keyframes pulse-green { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    .search-box { position: relative; }
+    .search-box input { background: #f1f5f9; border: 1px solid transparent; padding: 12px 20px 12px 45px; border-radius: 50px; width: 240px; font-size: 0.9rem; transition: 0.3s; }
+    .search-box input:focus { background: white; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); width: 280px; outline:none; }
+    .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+
+    .icon-btn { width: 45px; height: 45px; border-radius: 50%; background: white; border: 1px solid #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; position: relative; }
+    .icon-btn:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+    
+    .badge-dot { position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; background: var(--danger); border-radius: 50%; border: 2px solid white; animation: pulse-red 2s infinite; }
+    @keyframes pulse-red { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+    
+    .dropdown-menu { position: absolute; top: 60px; right: 0; width: 320px; background: white; border-radius: 16px; box-shadow: 0 10px 40px -5px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; display: none; overflow: hidden; animation: slideDown 0.2s ease; z-index: 100; }
+    .dropdown-menu.show { display: block; }
+    .dropdown-item { padding: 15px 20px; border-bottom: 1px solid #f8fafc; cursor: pointer; transition: 0.2s; display: flex; gap: 12px; align-items: start; }
+    .dropdown-item:hover { background: #f8fafc; }
+    .notif-icon-randevu { color: var(--warning); }
+    .notif-icon-mesaj { color: var(--primary); }
+
+    .admin-profile { display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid #e2e8f0; cursor: pointer; }
+    .admin-img { width: 45px; height: 45px; border-radius: 12px; object-fit: cover; }
+    .admin-info { text-align: right; }
+    .admin-name { font-weight: 700; font-size: 0.95rem; display: block; }
+    
+    .role-label { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .role-admin { background: #fee2e2; color: #dc2626; }
+    .role-sekreter { background: #dcfce7; color: #166534; }
+    .role-doktor { background: #e0f2fe; color: #0369a1; }
+
+    .main-area { padding: 30px 40px; }
+    .section { display: none; animation: fadeIn 0.4s; } .section.active { display: block; }
+    
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; margin-bottom: 30px; }
+    .stat-card { background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid #f1f5f9; transition: transform 0.3s; position: relative; overflow: hidden; }
+    .stat-card:hover { transform: translateY(-5px); }
+    .stat-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .stat-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .stat-val { font-size: 2.2rem; font-weight: 800; color: #0f172a; line-height: 1; }
+    .bg-c-blue { background: #eff6ff; color: #2563eb; } .bg-c-green { background: #ecfdf5; color: #10b981; } .bg-c-orange { background: #fff7ed; color: #f97316; } .bg-c-red { background: #fef2f2; color: #ef4444; }
+
+    .table-container { background: white; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; position: relative; }
+    .no-data { position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.9); z-index:10; }
+    .no-data i { font-size: 2.5rem; color: #cbd5e1; margin-bottom: 10px; }
+    
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #f8fafc; padding: 18px 25px; text-align: left; font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    td { padding: 18px 25px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: middle; }
+    tr:hover { background: #fcfcfc; }
+    .badge { padding: 6px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; }
+    .b-wait { background: #fff7ed; color: #c2410c; } .b-ok { background: #ecfdf5; color: #047857; }
+
+    .dept-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+        gap: 20px; 
+        width: 100%;
+    }
+    .dept-card { 
+        background: white; 
+        border-radius: 16px; 
+        padding: 20px; 
+        border: 1px solid #e2e8f0; 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between; 
+        transition: all 0.3s ease; 
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+    .dept-card::before {
+        content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px; background: var(--primary);
+    }
+    .dept-card:hover { 
+        transform: translateY(-3px); 
+        box-shadow: 0 10px 25px -5px rgba(37,99,235,0.15); 
+        border-color: var(--primary-light);
+    }
+    .dept-info { display: flex; align-items: center; gap: 15px; }
+    .dept-icon { 
+        width: 45px; height: 45px; 
+        background: var(--primary-light); color: var(--primary); 
+        border-radius: 12px; 
+        display: flex; align-items: center; justify-content: center; 
+        font-size: 1.2rem; 
+    }
+    .dept-name { font-weight: 700; color: #1e293b; font-size: 1rem; }
+
+    .btn-action { width: 35px; height: 35px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; margin-right: 5px; }
+    .btn-edit { background: #eff6ff; color: var(--primary); } .btn-edit:hover { background: var(--primary); color: white; }
+    .btn-del { background: #fef2f2; color: var(--danger); } .btn-del:hover { background: var(--danger); color: white; }
+    .btn-approve { background: #ecfdf5; color: var(--success); } .btn-approve:hover { background: var(--success); color: white; }
+    .cta-btn { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .cta-btn:hover { background: #1d4ed8; transform: translateY(-2px); }
+    
+    .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); }
+    .modal-content { background: white; margin: 60px auto; padding: 30px; width: 450px; border-radius: 20px; animation: slideDown 0.3s; position: relative; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: #64748b; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; box-sizing: border-box; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); outline: none; }
+    .text-red { color: #ef4444 !important; }
+
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header"><i class="fa-solid fa-staff-snake"></i> UZUN TIP</div>
+    <nav class="menu">
+      <div class="menu-item active" data-target="dashboard" onclick="show('dashboard', this)">
+          <i class="fa-solid fa-chart-simple"></i> Genel Bakış
+      </div>
+      <div class="menu-item" data-target="appointments" onclick="show('appointments', this)">
+          <i class="fa-regular fa-calendar-check"></i> Randevular
+      </div>
+      <div class="menu-item" data-target="doctors" onclick="show('doctors', this)">
+          <i class="fa-solid fa-user-doctor"></i> Doktorlar
+      </div>
+      <% if(locals.userRole === 'admin') { %>
+        <div class="menu-item" data-target="departments" onclick="show('departments', this)">
+            <i class="fa-solid fa-layer-group"></i> Bölümler
+        </div>
+        <div class="menu-item" data-target="gallery" onclick="show('gallery', this)">
+            <i class="fa-solid fa-images"></i> Galeri Yönetimi
+        </div>
+      <% } %>
+      <div class="menu-item" data-target="messages" onclick="show('messages', this)">
+          <i class="fa-regular fa-envelope"></i> Mesajlar
+      </div>
+      <div class="menu-item" data-target="news" onclick="show('news', this)">
+          <i class="fa-regular fa-newspaper"></i> Haberler
+      </div>
+      <div style="flex:1"></div>
+      <a href="/logout" class="menu-item" style="color:var(--danger)">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Çıkış
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content-wrapper">
+    <header class="top-bar">
+        <div class="top-left">
+            <h1 id="page-title">Genel Bakış</h1>
+            <p id="current-date">...</p>
+        </div>
+        <div class="top-right">
+            <div class="nav-stats">
+                <div class="nav-stat-item nav-stat-online">
+                    <i class="fa-solid fa-circle"></i>
+                    <span id="nav-online-count"><%= stats.online %> Online</span>
+                </div>
+                <div class="nav-stat-item">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="nav-visitor-count"><%= stats.visitors %> Ziyaret</span>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="globalSearch" placeholder="Ara..." onkeyup="filterTables()">
+            </div>
+            
+            <div class="icon-btn" onclick="toggleDropdown('notif-dropdown')">
+                <i class="fa-regular fa-bell"></i>
+                <% if(notifications && notifications.length > 0) { %><div class="badge-dot"></div><% } %>
+                <div id="notif-dropdown" class="dropdown-menu">
+                    <div style="padding:15px; border-bottom:1px solid #eee; font-weight:bold;">Bildirimler</div>
+                    <% if(notifications && notifications.length > 0) { %>
+                        <% notifications.forEach(n => { %>
+                        <div class="dropdown-item">
+                            <i class="fa-solid <%= n.type === 'randevu' ? 'fa-circle-exclamation' : 'fa-envelope' %> <%= n.type === 'randevu' ? 'notif-icon-randevu' : 'notif-icon-mesaj' %>"></i>
+                            <div><strong><%= n.text %></strong><br><small>Az önce</small></div>
+                        </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="dropdown-item" style="color:#94a3b8;">Yeni bildirim yok.</div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="icon-btn" onclick="openModal('settings-modal')"><i class="fa-solid fa-gear"></i></div>
+            
+            <div class="admin-profile">
+                <div class="admin-info">
+                    <span class="admin-name">
+                        <%= (locals.fullName && locals.fullName.includes('Zorla')) ? 'Sistem Yöneticisi' : (locals.fullName || 'Personel') %>
+                    </span>
+                    <span class="role-label role-<%= locals.userRole %>">
+                        <%= locals.userRole === 'admin' ? 'Admin' : (locals.userRole === 'sekreter' ? 'Sekreter' : 'Doktor') %>
+                    </span>
+                </div>
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="admin-img">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-area">
+      
+      <div id="dashboard" class="section active">
+        
+        <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <% 
+                   let niceTitle = "Personel";
+                   if(locals.userRole === 'admin') niceTitle = "Yönetici";
+                   else if(locals.userRole === 'sekreter') niceTitle = "Sekreter";
+                   else if(locals.userRole === 'doktor') niceTitle = "Doktor";
+                %>
+                <h2 style="margin: 0; font-size: 1.8rem;">
+                    Hoş Geldiniz, Sayın <%= niceTitle %> 👋
+                </h2>
+                <p style="color: #64748b; margin-top: 5px;">Sistem durumu ve bekleyen işlemler aşağıdadır.</p>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <% if(userRole === 'admin') { %>
+                    <button class="cta-btn" style="background: #10b981;" onclick="openModal('news-modal')">
+                        <i class="fa-solid fa-pen-to-square"></i> Haber Yaz
+                    </button>
+                    <button class="cta-btn" onclick="openModal('doc-modal')">
+                        <i class="fa-solid fa-user-plus"></i> Doktor Ekle
+                    </button>
+                <% } else if(userRole === 'doktor') { %>
+                    <button class="cta-btn" style="background: var(--primary);" onclick="show('appointments', document.querySelector('[data-target=appointments]'))">
+                        <i class="fa-solid fa-stethoscope"></i> Bugünün Hastaları
+                    </button>
+                <% } else { %>
+                    <button class="cta-btn" style="background: var(--warning);" onclick="show('appointments', document.querySelector('[data-target=appointments]'))">
+                        <i class="fa-solid fa-calendar-check"></i> Randevu Onayla
+                    </button>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-head"><div><div class="stat-val"><%= stats.today %></div><span class="stat-label">Bugün</span></div><div class="stat-icon bg-c-blue"><i class="fa-solid fa-calendar-day"></i></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-head"><div><div class="stat-val <%= stats.pending > 0 ? 'text-red' : '' %>"><%= stats.pending %></div><span class="stat-label">Bekleyen</span></div><div class="stat-icon bg-c-orange"><i class="fa-solid fa-hourglass-half"></i></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-head"><div><div class="stat-val"><%= stats.doctors %></div><span class="stat-label">Doktor Sayısı</span></div><div class="stat-icon bg-c-green"><i class="fa-solid fa-user-doctor"></i></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-head">
+                    <div>
+                        <div class="stat-val" id="card-visitor-count"><%= stats.visitors %></div>
+                        <span class="stat-label">Toplam Ziyaret</span>
+                    </div>
+                    <div class="stat-icon bg-c-blue"><i class="fa-solid fa-users-viewfinder"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr 1fr; gap:25px;">
+             <div class="table-container" style="padding:20px; min-height: 350px;">
+                <h3 style="margin:0 0 15px 0; font-size:1rem; color:#64748b;">Haftalık Randevu Akışı</h3>
+                <div style="height: 280px;"><canvas id="lineChart"></canvas></div>
+                <div id="noLineData" class="no-data" style="display:none;"><i class="fa-solid fa-chart-line"></i><p>Henüz randevu verisi yok.</p></div>
+             </div>
+
+             <div class="table-container" style="padding:20px; overflow-y: auto;">
+                <h3 style="margin:0 0 15px 0; font-size:1rem; color:#64748b;"><i class="fa-solid fa-bolt"></i> Son Hareketler</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <% if(userRole === 'doktor') { %>
+                        <% let myAppts = appointmentList.filter(a => a.doctor === locals.fullName && a.status === 'Bekliyor').slice(0, 4) %>
+                        <% if(myAppts.length > 0) { %>
+                            <% myAppts.forEach(a => { %>
+                                <div style="border-left: 3px solid var(--warning); padding-left: 10px;">
+                                    <div style="font-size: 0.85rem; font-weight: 600;"><%= a.name %></div>
+                                    <div style="font-size: 0.75rem; color: #94a3b8;"><%= a.time %> randevusu onay bekliyor.</div>
+                                </div>
+                            <% }) %>
+                        <% } else { %> <p style="font-size: 0.8rem; color: #94a3b8;">Bekleyen hastanız yok.</p> <% } %>
+                    <% } else { %>
+                        <% if(locals.messageList && messageList.length > 0) { %>
+                            <% messageList.slice(0, 4).forEach(m => { %>
+                                <div style="border-left: 3px solid var(--primary); padding-left: 10px;">
+                                    <div style="font-size: 0.85rem; font-weight: 600;"><%= m.name %></div>
+                                    <div style="font-size: 0.75rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><%= m.message %></div>
+                                </div>
+                            <% }) %>
+                        <% } else { %> <p style="font-size: 0.8rem; color: #94a3b8;">Yeni mesaj yok.</p> <% } %>
+                    <% } %>
+                    <button onclick="show(userRole === 'doktor' ? 'appointments' : 'messages', document.querySelector('[data-target=' + (userRole === 'doktor' ? 'appointments' : 'messages') + ']'))" style="border:none; background:none; color:var(--primary); font-size:0.8rem; cursor:pointer; text-align:left; font-weight:600; margin-top: 10px;">Tüm Detaylar →</button>
+                </div>
+             </div>
+
+             <div class="table-container" style="padding:20px; background: #fffbeb;">
+                <h3 style="margin:0 0 15px 0; font-size:1rem; color:#b45309;"><i class="fa-solid fa-note-sticky"></i> Özel Notlarım</h3>
+                <textarea id="admin-notes" style="width: 100%; height: 210px; border: none; background: transparent; font-family: inherit; resize: none; font-size: 0.9rem;" placeholder="Buraya aldığın notlar sadece bu tarayıcıda kalır..."></textarea>
+                <p style="font-size: 0.7rem; color: #d97706; margin-top: 5px;">* Otomatik kaydedilir.</p>
+             </div>
+        </div>
+      </div>
+
+      <div id="appointments" class="section">
+        <div class="table-container">
+          <table id="apptTable">
+            <thead>
+              <tr><th>Hasta</th><th>Bölüm / Doktor</th><th>Tarih</th><th>Durum</th><% if(userRole !== 'doktor') { %><th>İşlem</th><% } %></tr>
+            </thead>
+            <tbody>
+              <% if(locals.appointmentList) { appointmentList.forEach(app => { 
+                if(userRole === 'doktor' && app.doctor !== locals.fullName) return;
+              %>
+                <tr>
+                  <td><div style="font-weight:600"><%= app.name %></div><small style="color:#64748b"><%= app.phone %></small></td>
+                  <td><div style="font-weight:600"><%= app.department %></div><small style="color:var(--primary)"><%= app.doctor %></small></td>
+                  <td><%= app.date %> - <%= app.time %></td>
+                  <td><span class="badge <%= app.status == 'Bekliyor' ? 'b-wait' : 'b-ok' %>"><%= app.status %></span></td>
+                  <% if(userRole !== 'doktor') { %>
+                  <td>
+                    <% if(app.status == 'Bekliyor') { %>
+                        <button class="btn-action btn-approve" title="Onayla" onclick="updateApp(this, '<%= app._id %>', 'Onaylandı')"><i class="fa-solid fa-check"></i></button>
+                    <% } %>
+                    <button class="btn-action btn-del" title="Sil" onclick="confirmAction(this, '/admin/update-appointment', {id: '<%= app._id %>', action: 'delete'}, 'Bu randevu silinecek!')"><i class="fa-solid fa-trash"></i></button>
+                  </td>
+                  <% } %>
+                </tr>
+              <% }) } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="doctors" class="section">
+         <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center;">
+            <h2>Doktor Listesi</h2>
+            <% if(userRole === 'admin') { %>
+                <button class="cta-btn" onclick="openModal('doc-modal')"><i class="fa-solid fa-plus"></i> Yeni Ekle</button>
+            <% } %>
+         </div>
+         <div class="table-container">
+            <table>
+                <thead><tr><th>İsim</th><th>Bölüm</th><% if(userRole === 'admin') { %><th>İşlemler</th><% } %></tr></thead>
+                <tbody>
+                    <% if(locals.doctorList) { doctorList.forEach(doc => { %>
+                        <tr>
+                            <td><div style="display:flex; align-items:center; gap:10px;"><img src="<%= doc.image %>" style="width:40px; height:40px; border-radius:50%; object-fit:cover;"><strong><%= doc.title %> <%= doc.name %></strong></div></td>
+                            <td><%= doc.department %></td>
+                            <% if(userRole === 'admin') { %>
+                                <td>
+                                    <button class="btn-action btn-edit" onclick="openEditDocModal('<%= doc._id %>', '<%= doc.name %>', '<%= doc.title %>', '<%= doc.department %>')"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn-action btn-del" onclick="confirmAction(this, '/admin/delete-doctor', {id: '<%= doc._id %>'}, 'Bu doktoru silmek istediğinize emin misiniz?')"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            <% } %>
+                        </tr>
+                    <% }) } %>
+                </tbody>
+            </table>
+         </div>
+      </div>
+
+      <% if(locals.userRole === 'admin') { %>
+      <div id="departments" class="section">
+         <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+            <h2>Poliklinikler</h2>
+            <button class="cta-btn" onclick="openModal('dept-modal')"><i class="fa-solid fa-plus"></i> Yeni Bölüm</button>
+         </div>
+         <% if(locals.departmentList && departmentList.length > 0) { %>
+            <div class="dept-grid">
+                <% departmentList.forEach(dept => { %>
+                <div class="dept-card">
+                    <div class="dept-info">
+                        <div class="dept-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                        <span class="dept-name"><%= dept.name %></span>
+                    </div>
+                    <button class="btn-action btn-del" onclick="confirmAction(this, '/admin/delete-department', {id: '<%= dept._id %>'}, 'Bölüm silinecek!')"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <% }) %>
+            </div>
+         <% } else { %>
+            <div style="text-align:center; padding:40px; background:white; border-radius:16px; border:1px dashed #cbd5e1;">
+                <i class="fa-solid fa-layer-group" style="font-size:2rem; color:#cbd5e1; margin-bottom:10px;"></i>
+                <p style="color:#64748b;">Henüz bölüm eklenmemiş.</p>
+            </div>
+         <% } %>
+      </div>
+
+      <div id="gallery" class="section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+            <h2><i class="fa-solid fa-images"></i> Galeri Yönetimi</h2>
+            <button class="cta-btn" onclick="openModal('gallery-modal')"><i class="fa-solid fa-plus"></i> Resim Ekle</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resim</th>
+                        <th>Başlık</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(typeof galleryList !== 'undefined' && galleryList.length > 0) { %>
+                        <% galleryList.forEach(img => { %>
+                        <tr>
+                            <td><img src="<%= img.image %>" width="80" style="border-radius:5px;"></td>
+                            <td><%= img.title || '-' %></td>
+                            <td>
+                                <button class="btn-action btn-del" onclick="confirmAction(this, '/admin/delete-gallery', {id: '<%= img._id %>'}, 'Bu resim silinecek!')"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr><td colspan="3" style="text-align:center; padding:20px; color:#64748b;">Galeride henüz resim yok.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+      </div>
+      <% } %>
+
+      <div id="messages" class="section">
+        <h2>Gelen Mesajlar</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Gönderen</th><th>Mesaj</th><th>Tarih</th></tr></thead>
+                <tbody>
+                    <% if(locals.messageList) { messageList.forEach(m => { %>
+                        <tr>
+                            <td><strong><%= m.name %></strong><br><small><%= m.email %></small></td>
+                            <td><%= m.message %></td>
+                            <td><%= new Date(m.createdAt).toLocaleDateString('tr-TR') %></td>
+                        </tr>
+                    <% }) } %>
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <div id="news" class="section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+            <h2>Duyurular</h2>
+            <% if(userRole === 'admin') { %><button class="cta-btn" onclick="openModal('news-modal')"><i class="fa-solid fa-plus"></i> Yeni Haber</button><% } %>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Başlık</th><th>Tarih</th><% if(userRole === 'admin') { %><th>İşlem</th><% } %></tr></thead>
+                <tbody>
+                    <% if(locals.newsList) { newsList.forEach(n => { %>
+                        <tr>
+                            <td>
+                                <% if(n.image) { %>
+                                    <img src="<%= n.image %>" style="width:40px; height:40px; object-fit:cover; border-radius:6px; vertical-align:middle; margin-right:10px;">
+                                <% } %>
+                                <strong><%= n.title %></strong>
+                            </td>
+                            <td><%= n.date %></td>
+                            <% if(userRole === 'admin') { %>
+                                <td>
+                                    <button class="btn-action btn-edit" onclick="openEditNewsModal('<%= n._id %>', '<%= n.title %>', `<%= n.content %>`)">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button class="btn-action btn-del" onclick="confirmAction(this, '/admin/delete-news', {id: '<%= n._id %>'}, 'Haber silinecek!')">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </td>
+                            <% } %>
+                        </tr>
+                    <% }) } %>
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="doc-modal" class="modal"><div class="modal-content"><h3>Yeni Doktor</h3><form onsubmit="submitMultipartForm(event, '/admin/add-doctor')" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="form-group"><label>Ad Soyad</label><input type="text" name="name" required></div><div class="form-group"><label>Unvan</label><input type="text" name="title" required></div><div class="form-group"><label>Bölüm</label><select name="department" required><% if(locals.departmentList){ departmentList.forEach(d=>{ %><option value="<%= d.name %>"><%= d.name %></option><% }) } %></select></div><div class="form-group"><label>Görsel</label><input type="file" name="image" required></div><button type="submit" class="cta-btn" style="width:100%">Kaydet</button><button type="button" onclick="closeModal('doc-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></form></div></div>
+  <div id="edit-doc-modal" class="modal"><div class="modal-content"><h3>Doktoru Düzenle</h3><form action="/admin/update-doctor" method="POST" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" id="edit-doc-id"><div class="form-group"><label>Ad Soyad</label><input type="text" name="name" id="edit-doc-name" required></div><div class="form-group"><label>Unvan</label><input type="text" name="title" id="edit-doc-title" required></div><div class="form-group"><label>Bölüm</label><select name="department" id="edit-doc-dept" required><% if(locals.departmentList){ departmentList.forEach(d=>{ %><option value="<%= d.name %>"><%= d.name %></option><% }) } %></select></div><div class="form-group"><label>Görsel</label><input type="file" name="image"></div><button type="submit" class="cta-btn" style="width:100%">Güncelle</button><button type="button" onclick="closeModal('edit-doc-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></form></div></div>
+  <div id="dept-modal" class="modal"><div class="modal-content"><h3>Yeni Poliklinik</h3><div class="form-group"><input type="text" id="dept-name" placeholder="Bölüm Adı" required></div><button onclick="addDept()" class="cta-btn" style="width:100%">Ekle</button><button onclick="closeModal('dept-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></div></div>
+  
+  <div id="news-modal" class="modal"><div class="modal-content"><h3>Haber Ekle</h3><form onsubmit="submitMultipartForm(event, '/admin/add-news')" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="form-group"><label>Başlık</label><input type="text" name="title" required></div><div class="form-group"><label>Görsel</label><input type="file" name="image" required></div><div class="form-group"><label>İçerik</label><textarea name="content" rows="4" required></textarea></div><button type="submit" class="cta-btn" style="width:100%">Yayınla</button><button type="button" onclick="closeModal('news-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></form></div></div>
+  
+  <div id="gallery-modal" class="modal"><div class="modal-content"><h3>Galeriye Resim Ekle</h3><form onsubmit="submitMultipartForm(event, '/admin/add-gallery')" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="form-group"><label>Başlık (Opsiyonel)</label><input type="text" name="title" placeholder="Resim Açıklaması"></div><div class="form-group"><label>Resim Seç</label><input type="file" name="image" required></div><button type="submit" class="cta-btn" style="width:100%">Yükle</button><button type="button" onclick="closeModal('gallery-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></form></div></div>
+
+  <div id="edit-news-modal" class="modal"><div class="modal-content"><h3>Haberi Düzenle</h3><form action="/admin/update-news" method="POST" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="id" id="edit-news-id"><div class="form-group"><label>Başlık</label><input type="text" name="title" id="edit-news-title" required></div><div class="form-group"><label>İçerik</label><textarea name="content" id="edit-news-content" rows="6" required></textarea></div><div class="form-group"><label>Görsel</label><input type="file" name="image"></div><button type="submit" class="cta-btn" style="width:100%">Güncelle</button><button type="button" onclick="closeModal('edit-news-modal')" style="width:100%; margin-top:10px; background:#f1f5f9; color:#333; border:none; padding:12px; border-radius:10px;">İptal</button></form></div></div>
+  <div id="settings-modal" class="modal"><div class="modal-content" style="text-align:center;"><i class="fa-solid fa-user-shield" style="font-size:3rem; color:var(--primary); margin-bottom:20px;"></i><h3>Profil Ayarları</h3><p>Profil düzenleme özelliği yakında aktif olacak.</p><button type="button" class="cta-btn" onclick="closeModal('settings-modal')" style="width:100%">Tamam</button></div></div>
+
+  <script>
+    const csrfToken = '<%= csrfToken %>';
+    const dateLabels = JSON.parse('<%- locals.chartData ? chartData.dateLabels : "[]" %>');
+    const dateData = JSON.parse('<%- locals.chartData ? chartData.dateData : "[]" %>');
+
+    if (dateData.length > 0) {
+        new Chart(document.getElementById('lineChart'), { 
+            type: 'line', 
+            data: { labels: dateLabels, datasets: [{ data: dateData, borderColor: '#2563eb', tension: 0.4, fill:true, backgroundColor:'rgba(37,99,235,0.1)' }] }, 
+            options: { responsive: true, maintainAspectRatio: false, plugins:{legend:{display:false}}, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } } 
+        });
+    } else { document.getElementById('noLineData').style.display = 'flex'; }
+
+    const notesArea = document.getElementById('admin-notes');
+    if(notesArea) {
+        notesArea.value = localStorage.getItem('notes_' + '<%= locals.fullName %>') || "";
+        notesArea.addEventListener('input', (e) => localStorage.setItem('notes_' + '<%= locals.fullName %>', e.target.value));
+    }
+
+    function show(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(btn) btn.classList.add('active');
+        document.getElementById('page-title').innerText = btn ? btn.innerText.trim() : 'Yönetim';
+        localStorage.setItem('activeTab', id);
+    }
+
+    function toggleDropdown(id) { document.getElementById(id).classList.toggle('show'); }
+    window.onclick = function(e) { if (!e.target.matches('.icon-btn') && !e.target.matches('.icon-btn *')) { document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('show')); } }
+    
+    function filterTables() {
+        const input = document.getElementById('globalSearch').value.toLowerCase();
+        const activeSection = document.querySelector('.section.active');
+        const table = activeSection.querySelector('table');
+        if(table) {
+            const tr = table.getElementsByTagName('tr');
+            for(let i=1; i<tr.length; i++) {
+                let text = tr[i].textContent || tr[i].innerText;
+                tr[i].style.display = text.toLowerCase().indexOf(input) > -1 ? "" : "none";
+            }
+        }
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'block'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function openEditDocModal(id, name, title, dept) {
+        document.getElementById('edit-doc-id').value = id;
+        document.getElementById('edit-doc-name').value = name;
+        document.getElementById('edit-doc-title').value = title;
+        document.getElementById('edit-doc-dept').value = dept;
+        openModal('edit-doc-modal');
+    }
+
+    function openEditNewsModal(id, title, content) {
+        document.getElementById('edit-news-id').value = id;
+        document.getElementById('edit-news-title').value = title;
+        document.getElementById('edit-news-content').value = content;
+        openModal('edit-news-modal');
+    }
+
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    function confirmAction(element, url, body, message) {
+        Swal.fire({
+            title: 'Emin misiniz?', text: message, icon: 'warning', showCancelButton: true,
+            confirmButtonColor: '#ef4444', cancelButtonColor: '#64748b',
+            confirmButtonText: 'Evet', cancelButtonText: 'İptal'
+        }).then((result) => { 
+            if (result.isConfirmed) apiCall(url, body, element, 'delete'); 
+        })
+    }
+
+    function updateApp(element, id, action) {
+        apiCall('/admin/update-appointment', {id, action}, element, 'update');
+    }
+
+    function addDept() { const name = document.getElementById('dept-name').value; if(!name) return Swal.fire('Uyarı', 'İsim giriniz', 'info'); apiCall('/admin/add-department', {name}); }
+
+    async function submitMultipartForm(event, endpoint) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!res.ok) throw new Error('Sunucu hatası');
+            const data = await res.json();
+
+            if (data.success) {
+                Toast.fire({ icon: 'success', title: 'İşlem Başarılı' });
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                Swal.fire('Hata', data.message || 'Bir sorun oluştu', 'error');
+            }
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Hata', 'Bağlantı sorunu', 'error');
+        }
+    }
+
+    async function apiCall(url, body, element = null, type = null) { 
+        try {
+            const res = await fetch(url, { 
+                method: 'POST', 
+                headers: {'Content-Type': 'application/json', 'CSRF-Token': csrfToken}, 
+                body: JSON.stringify(body) 
+            }); 
+
+            if (!res.ok) throw new Error(`Sunucu Hatası: ${res.status}`);
+            const data = await res.json();
+            
+            if (data.success) {
+                Toast.fire({ icon: 'success', title: data.message || 'İşlem Başarılı' });
+
+                if (element && type === 'delete') {
+                    const target = element.closest('tr') || element.closest('.dept-card');
+                    if (target) {
+                        target.style.transition = "all 0.5s ease";
+                        target.style.opacity = "0";
+                        target.style.transform = "translateX(50px)";
+                        setTimeout(() => target.remove(), 500);
+                    }
+                } 
+                else if (element && type === 'update') {
+                    const row = element.closest('tr');
+                    const badge = row.querySelector('.badge');
+                    if(badge) {
+                        badge.className = 'badge b-ok';
+                        badge.innerText = 'Onaylandı';
+                    }
+                    element.remove(); 
+                }
+                else {
+                    setTimeout(() => location.reload(), 1500);
+                }
+
+            } else {
+                Swal.fire('Hata', data.message || 'İşlem başarısız.', 'error');
+            }
+        } catch (err) { 
+            console.error("API Hatası:", err); 
+            Swal.fire('Hata', 'Bir sorun oluştu: ' + err.message, 'error'); 
+        }
+    }
+
+    document.getElementById('current-date').innerText = new Date().toLocaleDateString('tr-TR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+    function updateAdminStats() {
+        fetch('/api/stats')
+            .then(response => response.json())
+            .then(data => {
+                const navOnline = document.getElementById('nav-online-count');
+                const navVisitor = document.getElementById('nav-visitor-count');
+                if(navOnline) navOnline.innerText = data.online + ' Online';
+                if(navVisitor) navVisitor.innerText = data.visitors + ' Ziyaret';
+                const cardVisitor = document.getElementById('card-visitor-count');
+                if(cardVisitor) cardVisitor.innerText = data.visitors;
+            })
+            .catch(err => console.error("Stats Error:", err));
+    }
+    setInterval(updateAdminStats, 5000);
+  </script>
+</body>
+</html>

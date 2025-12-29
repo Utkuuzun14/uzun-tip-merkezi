@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tıbbi Birimlerimiz | Uzun Tıp Merkezi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <section id="hizmetler" style="padding: 50px 10%;">
+        <h2 class="section-title">Uzmanlık Alanlarımız</h2>
+        <div class="news-grid">
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-heart-pulse" style="font-size:2.5rem; color:var(--primary);"></i>
+                <h4>Kardiyoloji</h4><p>Kalp ve damar sağlığı merkezi.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-brain" style="font-size:2.5rem; color:var(--accent);"></i>
+                <h4>Nöroloji</h4><p>Beyin ve sinir sistemi hastalıkları.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-bone" style="font-size:2.5rem; color:var(--primary);"></i>
+                <h4>Ortopedi</h4><p>Kemik ve eklem cerrahisi.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-baby" style="font-size:2.5rem; color:var(--accent);"></i>
+                <h4>Pediatri</h4><p>Çocuk sağlığı ve hastalıkları.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-eye" style="font-size:2.5rem; color:var(--primary);"></i>
+                <h4>Göz Sağlığı</h4><p>Lazer ve katarakt cerrahisi.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-tooth" style="font-size:2.5rem; color:var(--accent);"></i>
+                <h4>Diş Hekimliği</h4><p>İmplant ve estetik diş hekimliği.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-stethoscope" style="font-size:2.5rem; color:var(--primary);"></i>
+                <h4>Dahiliye</h4><p>İç hastalıkları ve genel kontrol.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-ear-listen" style="font-size:2.5rem; color:var(--accent);"></i>
+                <h4>KBB</h4><p>Kulak, burun ve boğaz uzmanlığı.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-virus" style="font-size:2.5rem; color:var(--primary);"></i>
+                <h4>Dermatoloji</h4><p>Cilt ve deri hastalıkları tedavisi.</p>
+            </div>
+            <div class="news-card" style="text-align:center; padding:25px;">
+                <i class="fa-solid fa-person-rays" style="font-size:2.5rem; color:var(--accent);"></i>
+                <h4>Psikiyatri</h4><p>Ruh sağlığı ve hastalıkları.</p>
+            </div>
+        </div>
+    </section>
+    <div class="site-stats-bar">
+    <div class="stat-item">
+        <i class="fa-solid fa-users-viewfinder"></i>
+        <span>Anlık Online: <strong><%= locals.onlineUsers || 1 %></strong></span>
+    </div>
+    <div class="stat-item">
+        <i class="fa-solid fa-globe"></i>
+        <span>Toplam Ziyaret: <strong><%= locals.totalVisitors || 0 %></strong></span>
+    </div>
+</div>
+
+<style>
+    /* Bu istatistik çubuğu sayfanın en altında şık durur */
+    .site-stats-bar {
+        background: #2c3e50; /* Koyu Lacivert */
+        color: #ecf0f1;
+        padding: 10px 0;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        font-size: 0.9rem;
+        border-top: 3px solid #20c997;
+        margin-top: 20px;
+    }
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .stat-item i {
+        color: #20c997; /* Yeşil İkon */
+    }
+</style>
+</body>
+</html>

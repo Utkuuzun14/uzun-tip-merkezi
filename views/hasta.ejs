@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzun Klinik | Admin Dashboard</title>
+  <!-- CSS bağlantısı -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <h2>Uzun Klinik</h2>
+      </div>
+      <nav class="menu">
+        <a href="#" class="menu-item" data-section="dashboard-section">Dashboard</a>
+        <a href="#" class="menu-item" data-section="patients-section">Hastalar</a>
+        <a href="#" class="menu-item" data-section="appointments-section">Randevular</a>
+        <a href="#" class="menu-item" data-section="doctor-management">Doktorlar</a>
+        <a href="#" class="logout-btn">Çıkış</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <button id="menu-toggle" class="menu-toggle">&#9776;</button>
+        <h1>Admin Dashboard</h1>
+      </header>
+
+      <section id="dashboard-content">
+
+        <!-- Dashboard Bölümü -->
+        <div id="dashboard-section" class="content-section">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <h3>Bugünkü Randevu Sayısı</h3>
+              <p id="todayAppointments">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Bekleyen Randevular</h3>
+              <p id="pendingAppointments">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Toplam Hasta Sayısı</h3>
+              <p id="totalPatients">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Toplam Doktor Sayısı</h3>
+              <p id="totalDoctors">0</p>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <h3>Haftalık Randevu İstatistikleri</h3>
+            <div class="bar-chart" id="barChart"></div>
+          </div>
+        </div>
+
+        <!-- Hastalar Bölümü -->
+        <div id="patients-section" class="content-section" style="display:none;">
+          <h2>Hastalar</h2>
+
+          <div class="doctor-actions">
+            <input type="text" id="patient-search" placeholder="Hasta Ara...">
+            <button id="add-patient-btn" class="btn">Yeni Hasta Ekle</button>
+          </div>
+
+          <table class="doctor-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>TC No</th>
+                <th>Telefon</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Ali Veli</td>
+                <td>12345678901</td>
+                <td>0555 123 4567</td>
+                <td>
+                  <button onclick="handleEditPatient(1)">Düzenle</button>
+                  <button onclick="handleDeletePatient(1)">Sil</button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Ayşe Yılmaz</td>
+                <td>23456789012</td>
+                <td>0555 234 5678</td>
+                <td>
+                  <button onclick="handleEditPatient(2)">Düzenle</button>
+                  <button onclick="handleDeletePatient(2)">Sil</button>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Mehmet Demir</td>
+                <td>34567890123</td>
+                <td>0555 345 6789</td>
+                <td>
+                  <button onclick="handleEditPatient(3)">Düzenle</button>
+                  <button onclick="handleDeletePatient(3)">Sil</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Randevular Bölümü -->
+        <div id="appointments-section" class="content-section" style="display:none;">
+          <h2>Randevular</h2>
+
+          <div class="doctor-actions">
+            <input type="text" id="appointment-search" placeholder="Hasta Ara...">
+            <select id="appointment-status">
+              <option value="all">Tümü</option>
+              <option value="pending">Beklemede</option>
+              <option value="approved">Onaylandı</option>
+            </select>
+          </div>
+
+          <table class="doctor-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Hasta Adı</th>
+                <th>Doktor</th>
+                <th>Tarih/Saat</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Ali Veli</td>
+                <td>Dr. Ahmet Yılmaz</td>
+                <td>20/10/2025 10:00</td>
+                <td>Beklemede</td>
+                <td>
+                  <button onclick="handleApprove(1)">Onayla</button>
+                  <button onclick="handleCancel(1)">İptal Et</button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Ayşe Yılmaz</td>
+                <td>Dr. Ayşe Demir</td>
+                <td>21/10/2025 11:30</td>
+                <td>Onaylandı</td>
+                <td>
+                  <button onclick="handleApprove(2)">Onayla</button>
+                  <button onclick="handleCancel(2)">İptal Et</button>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Mehmet Demir</td>
+                <td>Dr. Mehmet Kaya</td>
+                <td>22/10/2025 14:00</td>
+                <td>Beklemede</td>
+                <td>
+                  <button onclick="handleApprove(3)">Onayla</button>
+                  <button onclick="handleCancel(3)">İptal Et</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Doktor Yönetimi Bölümü -->
+        <section id="doctor-management" class="content-section" style="display:none;">
+          <h2>Doktor Yönetimi</h2>
+
+          <div class="doctor-actions">
+            <input type="text" id="doctor-search" placeholder="Doktor Ara...">
+            <button id="add-doctor-btn" class="btn">Yeni Doktor Ekle</button>
+          </div>
+
+          <table class="doctor-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Uzmanlık</th>
+                <th>İşlemler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Dr. Ahmet Yılmaz</td>
+                <td>Kalp Hastalıkları</td>
+                <td>
+                  <button onclick="handleEditDoctor(1)">Düzenle</button>
+                  <button onclick="handleDeleteDoctor(1)">Sil</button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Dr. Ayşe Demir</td>
+                <td>Dermatoloji</td>
+                <td>
+                  <button onclick="handleEditDoctor(2)">Düzenle</button>
+                  <button onclick="handleDeleteDoctor(2)">Sil</button>
+                </td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Dr. Mehmet Kaya</td>
+                <td>Ortopedi</td>
+                <td>
+                  <button onclick="handleEditDoctor(3)">Düzenle</button>
+                  <button onclick="handleDeleteDoctor(3)">Sil</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Doktor Modal -->
+        <div id="doctor-modal" class="modal">
+          <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Yeni Doktor Ekle</h3>
+            <form id="doctor-form">
+              <div class="form-group">
+                <label for="doctor-name">Ad Soyad</label>
+                <input type="text" id="doctor-name" required>
+              </div>
+              <div class="form-group">
+                <label for="doctor-specialty">Uzmanlık</label>
+                <input type="text" id="doctor-specialty" required>
+              </div>
+              <button type="submit" class="btn">Ekle</button>
+            </form>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- JS bağlantısı -->
+  <script src="js/auth-flow.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Sidebar menü toggle ve içerik göster/gizle
+    const menuItems = document.querySelectorAll(".menu-item[data-section]");
+    const contentSections = document.querySelectorAll(".content-section");
+
+    menuItems.forEach(item => {
+      item.addEventListener("click", (e) => {
+        e.preventDefault();
+        const sectionId = item.getAttribute("data-section");
+        contentSections.forEach(sec => {
+          sec.style.display = sec.id === sectionId ? "block" : "none";
+        });
+      });
+    });
+
+    // --- Hasta ve Randevu aksiyon fonksiyonları ---
+    function handleDeletePatient(id) {
+      alert(`Hasta ID ${id} silinecek (simülasyon)`);
+    }
+
+    function handleEditPatient(id) {
+      alert(`Hasta ID ${id} düzenlenecek (simülasyon)`);
+    }
+
+    function handleApprove(id) {
+      alert(`Randevu ID ${id} onaylanacak (simülasyon)`);
+    }
+
+    function handleCancel(id) {
+      alert(`Randevu ID ${id} iptal edilecek (simülasyon)`);
+    }
+  </script>
+</body>
+</html>

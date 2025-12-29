@@ -1,0 +1,300 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/home" class="nav-logo">
+            <div class="logo-box">
+                <i class="fa-solid fa-staff-snake"></i>
+            </div>
+            <div class="logo-info">
+                <span class="brand-name">UZUN TIP</span>
+                <span class="brand-sub">Sağlık Merkezi</span>
+            </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="/home" class="nav-link">Anasayfa</a></li>
+            <li><a href="/hakkimizda" class="nav-link">Hakkımızda</a></li>
+            <li><a href="/doktorlar" class="nav-link">Doktorlar</a></li>
+            <li><a href="/duyurular" class="nav-link">Duyurular</a></li>
+            <li><a href="/iletisim" class="nav-link">İletişim</a></li>
+            <li><a href="/galeri">Galeri</a></li>
+
+            <li class="mobile-only-actions">
+                <div class="mobile-stats-card">
+                    <div class="m-stat">
+                        <div class="stat-circle online-pulse"></div>
+                        <div class="stat-data">
+                            <strong id="mobile-online"><%= locals.onlineUsers || 1 %></strong>
+                            <small>Online</small>
+                        </div>
+                    </div>
+                    <div class="m-divider"></div>
+                    <div class="m-stat">
+                        <i class="fa-solid fa-eye" style="color: #6366f1;"></i>
+                        <div class="stat-data">
+                            <strong id="mobile-total"><%= locals.totalVisitors || 1 %></strong>
+                            <small>Ziyaret</small>
+                        </div>
+                    </div>
+                </div>
+
+                <% if(locals.isPatient) { %>
+                    <a href="/profile" class="btn-mobile-auth">
+                        <img src="<%= locals.user && locals.user.image ? locals.user.image : 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png' %>" 
+                             style="width: 30px; height: 30px; object-fit: cover; border-radius: 50%; margin-right: 10px;">
+                        Hesabım
+                    </a>
+                <% } else { %>
+                    <a href="/randevu" class="btn-mobile-primary">Randevu Al</a>
+                    <a href="/patient/auth" class="btn-mobile-secondary">Giriş Yap</a>
+                <% } %>
+            </li>
+        </ul>
+
+        <div class="nav-actions">
+            
+            <div class="premium-stats">
+                <div class="p-stat-item" title="Anlık Online">
+                    <span class="live-dot"></span>
+                    <span class="p-num online-text" id="desktop-online"><%= locals.onlineUsers || 1 %></span>
+                    <span class="p-label">Online</span>
+                </div>
+                <div class="p-divider"></div>
+                <div class="p-stat-item" title="Toplam Ziyaretçi">
+                    <i class="fa-solid fa-chart-simple p-icon"></i>
+                    <span class="p-num" id="desktop-total"><%= locals.totalVisitors || 1 %></span>
+                    <span class="p-label">Ziyaret</span>
+                </div>
+            </div>
+
+            <% if(locals.isPatient) { %>
+                <a href="/profile" class="user-pill">
+                    <img src="<%= locals.user && locals.user.image ? locals.user.image : 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png' %>" 
+                         class="user-avatar" 
+                         style="width: 35px; height: 35px; object-fit: cover; border-radius: 50%; display: block;">
+                    <span class="user-text">Hesabım</span>
+                </a>
+            <% } else { %>
+                <a href="/patient/auth" class="link-login">Giriş</a>
+                <a href="/randevu" class="btn-gradient">
+                    <span>Randevu Al</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            <% } %>
+            
+            <div class="hamburger" id="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* --- MODERN DEĞİŞKENLER --- */
+    :root {
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+        --gradient-primary: linear-gradient(135deg, #2563eb, #3b82f6);
+        --gradient-logo: linear-gradient(135deg, #2563eb, #06b6d4);
+        --text-dark: #1e293b;
+        --nav-height: 85px;
+    }
+
+    /* --- NAVBAR ANA YAPI --- */
+    .navbar {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        height: var(--nav-height);
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* --- LOGO --- */
+    .nav-logo { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+        width: 42px; height: 42px;
+        background: var(--gradient-logo);
+        color: white;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: 0 8px 20px -5px rgba(37, 99, 235, 0.4);
+        transition: 0.3s;
+    }
+    .nav-logo:hover .logo-box { transform: scale(1.1) rotate(5deg); }
+    .logo-info { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+    .brand-sub { font-size: 0.75rem; color: #64748b; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* --- MENÜ --- */
+    .nav-menu { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+    .nav-link {
+        text-decoration: none; color: #475569; font-weight: 600; font-size: 0.95rem;
+        padding: 10px 16px; border-radius: 12px; transition: 0.3s;
+    }
+    .nav-link:hover { color: #2563eb; background: #eff6ff; }
+    .nav-link.active { color: #2563eb; background: #eff6ff; font-weight: 700; }
+
+    /* --- SAĞ TARAF --- */
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+    /* --- PREMIUM SAYAÇ --- */
+    .premium-stats {
+        display: flex; align-items: center;
+        background: white; border: 1px solid #e2e8f0; border-radius: 50px;
+        padding: 6px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        margin-right: 10px; height: 46px;
+    }
+    .p-stat-item { display: flex; align-items: center; gap: 8px; cursor: default; }
+    
+    .live-dot {
+        width: 10px; height: 10px; background: #10b981; border-radius: 50%;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: premiumPulse 2s infinite;
+    }
+    @keyframes premiumPulse {
+        0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .p-num { font-weight: 800; font-size: 1rem; color: var(--text-dark); }
+    .online-text { color: #10b981; }
+    .p-label { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-top: 2px; }
+    .p-icon { color: #6366f1; font-size: 0.9rem; }
+    .p-divider { width: 1px; height: 24px; background: #e2e8f0; margin: 0 16px; }
+
+    /* --- KULLANICI KARTI --- */
+    .user-pill {
+        display: flex; align-items: center; gap: 10px;
+        background: white; border: 1px solid #e2e8f0;
+        padding: 5px 16px 5px 6px; border-radius: 50px;
+        text-decoration: none; transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    .user-pill:hover { border-color: #2563eb; transform: translateY(-1px); }
+    /* CSS yedeği */
+    .user-avatar { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .user-text { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
+
+    /* --- BUTONLAR --- */
+    .link-login { text-decoration: none; color: #475569; font-weight: 700; font-size: 0.95rem; transition: 0.3s; padding: 10px 15px; }
+    .link-login:hover { color: #2563eb; }
+
+    .btn-gradient {
+        background: var(--gradient-primary); color: white; text-decoration: none;
+        padding: 12px 28px; border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+        display: flex; align-items: center; gap: 10px;
+        box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5); transition: all 0.3s ease;
+    }
+    .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 12px 25px -8px rgba(37, 99, 235, 0.6); }
+
+    /* --- MOBİL --- */
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; width: 30px; }
+    .line { height: 3px; width: 100%; background: var(--text-dark); border-radius: 10px; transition: 0.4s; }
+    .mobile-only-actions { display: none; }
+
+    @media (max-width: 1024px) {
+        .hamburger { display: flex; }
+        .nav-actions > .btn-gradient, .nav-actions > .link-login, .nav-actions > .premium-stats, .nav-actions > .user-pill { display: none; }
+        
+        .nav-menu {
+            position: absolute; top: var(--nav-height); left: 0; width: 100%;
+            background: white; flex-direction: column; padding: 40px 20px;
+            gap: 15px; border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            opacity: 0; visibility: hidden; transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+        .nav-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav-link { width: 100%; text-align: center; padding: 15px; font-size: 1.1rem; }
+
+        .mobile-only-actions { display: block; width: 100%; border-top: 1px solid #f1f5f9; margin-top: 20px; padding-top: 25px; }
+        
+        .mobile-stats-card {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; padding: 15px 25px; border-radius: 16px;
+            margin-bottom: 20px; border: 1px solid #e2e8f0;
+        }
+        .m-stat { display: flex; align-items: center; gap: 12px; }
+        .stat-circle { width: 10px; height: 10px; background: #10b981; border-radius: 50%; }
+        .online-pulse { animation: premiumPulse 2s infinite; }
+        .stat-data { display: flex; flex-direction: column; line-height: 1.2; }
+        .stat-data strong { font-size: 1.1rem; color: var(--text-dark); }
+        .stat-data small { font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 700; }
+        .m-divider { width: 1px; height: 30px; background: #cbd5e1; }
+
+        .btn-mobile-primary { background: var(--primary); color: white; padding: 16px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; display: block; margin-bottom: 10px; }
+        .btn-mobile-secondary { background: white; color: var(--text-dark); border: 2px solid #e2e8f0; padding: 14px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; display: block; }
+        .btn-mobile-auth { background: #eff6ff; color: #2563eb; padding: 16px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+        .hamburger.active .line:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger.active .line:nth-child(2) { opacity: 0; }
+        .hamburger.active .line:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    }
+</style>
+
+<script>
+    // --- 1. MOBİL MENÜ ---
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+
+    if(hamburger) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+    }
+
+    // --- 2. AKTİF LINK ---
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('.nav-link').forEach(link => {
+        if(link.getAttribute('href') === currentPath) link.classList.add('active');
+    });
+
+    // --- 3. [YENİ] OTOMATİK SAYAÇ GÜNCELLEME (AJAX) ---
+    function updateStats() {
+        // app.js'deki API'ye istek at
+        fetch('/api/stats')
+            .then(response => response.json())
+            .then(data => {
+                // Verileri Çek
+                const onlineCount = data.online;
+                const totalCount = data.visitors;
+
+                // Masaüstü Güncelle
+                const dOnline = document.getElementById('desktop-online');
+                const dTotal = document.getElementById('desktop-total');
+                if(dOnline) dOnline.innerText = onlineCount;
+                if(dTotal) dTotal.innerText = totalCount;
+
+                // Mobil Güncelle
+                const mOnline = document.getElementById('mobile-online');
+                const mTotal = document.getElementById('mobile-total');
+                if(mOnline) mOnline.innerText = onlineCount;
+                if(mTotal) mTotal.innerText = totalCount;
+            })
+            .catch(err => {
+                console.log("Sayaç güncellenemedi, sunucu meşgul olabilir.");
+            });
+    }
+
+    // Her 5 saniyede bir çalıştır
+    setInterval(updateStats, 5000);
+</script>

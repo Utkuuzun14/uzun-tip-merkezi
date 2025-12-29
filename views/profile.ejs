@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesabım | Uzun Tıp Merkezi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+    
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', sans-serif; color: #1e293b; }
+        
+        .dashboard-container {
+            max-width: 1100px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: start;
+        }
+
+        /* --- SOL MENÜ KARTI --- */
+        .sidebar-card { background: white; border-radius: 20px; padding: 35px 25px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.04); position: sticky; top: 100px; }
+        
+        .user-avatar-wrapper {
+            width: 120px; height: 120px; margin: 0 auto 20px;
+            position: relative;
+        }
+        .user-avatar {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 4px solid #eff6ff; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+        }
+        
+        .user-meta h2 { margin: 0; font-size: 1.3rem; color: #1e293b; font-weight: 700; }
+        .user-meta p { margin: 5px 0 25px; color: #64748b; font-size: 0.9rem; font-weight: 500; }
+        
+        .menu-btn {
+            display: flex; align-items: center; gap: 15px; width: 100%; padding: 16px; margin-bottom: 10px;
+            border: none; background: transparent; color: #64748b; font-weight: 600; font-size: 1rem;
+            border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: left;
+        }
+        .menu-btn:hover { background: #f1f5f9; color: #2563eb; }
+        .menu-btn.active { background: #eff6ff; color: #2563eb; }
+        .menu-btn i { width: 20px; text-align: center; }
+
+        /* --- SAĞ İÇERİK KARTI --- */
+        .content-card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); min-height: 550px; }
+        .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+        .tab-panel.active { display: block; }
+
+        /* Randevu Listesi */
+        .app-item {
+            display: flex; justify-content: space-between; align-items: center; padding: 25px;
+            border: 1px solid #f1f5f9; border-radius: 16px; margin-bottom: 20px; transition: 0.3s;
+            background: #fff;
+        }
+        .app-item:hover { border-color: #2563eb; box-shadow: 0 5px 20px rgba(0,0,0,0.03); transform: translateY(-2px); }
+        
+        .status-badge { padding: 6px 14px; border-radius: 30px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .st-onay { background: #dcfce7; color: #15803d; }
+        .st-iptal { background: #fef2f2; color: #b91c1c; }
+        .st-bekle { background: #fff7ed; color: #c2410c; }
+
+        /* Profil Düzenleme Formu */
+        .upload-area {
+            display: flex; flex-direction: column; align-items: center; margin-bottom: 30px;
+            padding: 20px; border: 2px dashed #e2e8f0; border-radius: 15px; background: #f8fafc;
+        }
+        .upload-preview { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 3px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .upload-label {
+            cursor: pointer; color: #2563eb; font-weight: 600; font-size: 0.9rem;
+            background: white; padding: 8px 20px; border-radius: 20px; border: 1px solid #e2e8f0; transition: 0.3s;
+        }
+        .upload-label:hover { background: #2563eb; color: white; border-color: #2563eb; }
+
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; font-size: 0.9rem; }
+        .form-input { 
+            width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; 
+            font-size: 1rem; margin-bottom: 25px; box-sizing: border-box; transition: 0.3s; color: #334155;
+        }
+        .form-input:focus { border-color: #2563eb; outline: none; background: #eff6ff; }
+        
+        .btn-update {
+            width: 100%; padding: 16px;
+            background: #2563eb; color: white;
+            border: none; border-radius: 12px; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-update:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* Toast & Confirm Styles */
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: white; padding: 15px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 5px solid #10b981; display:flex; gap:15px; align-items:center; animation: slideIn 0.3s ease; min-width: 300px; }
+        .toast.error { border-left-color: #ef4444; }
+        .confirm-box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); border-left: 5px solid #f59e0b; display: flex; gap: 15px; animation: slideIn 0.3s ease; }
+        .btn-yes { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-no { background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @media (max-width: 800px) { .dashboard-container { grid-template-columns: 1fr; } .sidebar-card { position: static; } }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+    
+    <div id="toast-container"></div>
+
+    <div class="dashboard-container">
+        
+        <div class="sidebar-card">
+            <div class="user-avatar-wrapper">
+                <img src="<%= patient.image || '/images/default-user.png' %>" class="user-avatar" onerror="this.src='/images/default-user.png'">
+            </div>
+            <div class="user-meta">
+                <h2><%= patientName %></h2>
+                <p>TC: <%= patientTc %></p>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #f1f5f9; margin-bottom: 20px;">
+
+            <button class="menu-btn active" onclick="switchTab('appointments', this)">
+                <i class="fa-solid fa-calendar-check"></i> Randevularım
+            </button>
+            <button class="menu-btn" onclick="switchTab('settings', this)">
+                <i class="fa-solid fa-user-pen"></i> Profil Düzenle
+            </button>
+            <a href="/logout" class="menu-btn" style="color: #ef4444; margin-top: 20px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Güvenli Çıkış
+            </a>
+        </div>
+
+        <div class="content-card">
+            
+            <div id="appointments" class="tab-panel active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2 style="margin: 0; color: #1e293b;">Randevu Geçmişi</h2>
+                    <a href="/randevu" style="background:#eff6ff; color:#2563eb; padding:10px 20px; border-radius:30px; text-decoration:none; font-weight:600; font-size:0.9rem;">+ Yeni Randevu</a>
+                </div>
+                
+                <% if(appointments && appointments.length > 0) { %>
+                    <% appointments.forEach(app => { %>
+                        <div class="app-item">
+                            <div>
+                                <div style="color: #2563eb; font-weight: 700; font-size: 1.1rem; margin-bottom: 5px;"><%= app.department %></div>
+                                <div style="color: #64748b; font-weight: 500; display:flex; align-items:center; gap:8px;">
+                                    <i class="fa-solid fa-user-doctor"></i> <%= app.doctor %>
+                                </div>
+                                <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 8px;">
+                                    <i class="fa-regular fa-clock"></i> <%= app.date %> | Saat: <%= app.time %>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <% 
+                                    let statusClass = 'st-bekle';
+                                    if (app.status === 'Onaylandı') statusClass = 'st-onay';
+                                    if (app.status === 'İptal Edildi') statusClass = 'st-iptal';
+                                %>
+                                <span class="status-badge <%= statusClass %>"><%= app.status %></span>
+                                <% if(app.status !== 'İptal Edildi') { %>
+                                    <div style="margin-top: 10px;">
+                                        <button onclick="askCancel('<%= app._id %>')" style="background: none; border: none; color: #ef4444; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition:0.3s; opacity:0.8;">
+                                            <i class="fa-solid fa-xmark"></i> İptal Et
+                                        </button>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div style="text-align: center; padding: 60px; color: #94a3b8;">
+                        <i class="fa-regular fa-calendar-xmark" style="font-size: 4rem; margin-bottom: 20px; opacity:0.3;"></i>
+                        <p style="font-size:1.1rem;">Henüz kayıtlı bir randevunuz bulunmuyor.</p>
+                        <a href="/randevu" class="btn-update" style="display:inline-block; width:auto; margin-top:10px; padding:12px 30px;">Hemen Randevu Al</a>
+                    </div>
+                <% } %>
+            </div>
+
+            <div id="settings" class="tab-panel">
+                <h2 style="margin-top: 0; margin-bottom: 10px; color: #1e293b;">Profil Düzenle</h2>
+                <p style="color: #64748b; margin-bottom: 30px;">Kişisel bilgilerinizi ve profil fotoğrafınızı güncelleyebilirsiniz.</p>
+
+                <form id="profileForm" enctype="multipart/form-data">
+                    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <div class="upload-area">
+                        <img src="<%= patient.image || '/images/default-user.png' %>" class="upload-preview" id="previewImg" onerror="this.src='/images/default-user.png'">
+                        <label for="fileInput" class="upload-label">
+                            <i class="fa-solid fa-camera"></i> Fotoğrafı Değiştir
+                        </label>
+                        <input type="file" id="fileInput" name="image" accept="image/*" style="display: none;" onchange="previewFile()">
+                    </div>
+
+                    <label class="form-label">Kayıtlı Telefon Numarası</label>
+                    <input type="tel" name="phone" class="form-input" placeholder="05XX XXX XX XX" value="<%= locals.patientPhone || '' %>">
+
+                    <label class="form-label">Yeni Şifre (Değiştirmek istemiyorsanız boş bırakın)</label>
+                    <input type="password" name="newPassword" class="form-input" placeholder="******">
+
+                    <button type="submit" class="btn-update">Değişiklikleri Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // [ÖNEMLİ] Token'ı JS içinde kullanmak için değişkene alıyoruz
+        const csrfToken = '<%= csrfToken %>';
+
+        // --- 1. TOAST BİLDİRİM FONKSİYONU ---
+        function showToast(message, type = 'success') {
+            let container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="${type==='success'?'color:#10b981':'color:#ef4444'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 3000);
+        }
+
+        // --- 2. FOTOĞRAF ÖNİZLEME ---
+        function previewFile() {
+            const preview = document.getElementById('previewImg');
+            const file = document.querySelector('input[type=file]').files[0];
+            const reader = new FileReader();
+            reader.addEventListener("load", function () { preview.src = reader.result; }, false);
+            if (file) reader.readAsDataURL(file);
+        }
+
+        // --- 3. SEKME DEĞİŞTİRME ---
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+
+        // --- 4. PROFİL GÜNCELLEME (AJAX & FORMDATA) ---
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Güncelleniyor...";
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+
+            try {
+                const res = await fetch('/api/patient/update', {
+                    method: 'POST',
+                    body: formData,
+                    // FormData kullanırken 'Content-Type' header'ı EKLEME! Tarayıcı kendisi 'multipart/form-data' olarak ayarlar.
+                    // Sadece CSRF Token'ı eklesen yeterli ama form içinde zaten hidden input var, o yüzden gerek kalmayabilir.
+                    // Yine de garanti olsun diye header ekleyelim (multipart olduğu için bazen header sorun çıkarır, burada eklemeyelim, hidden input yeterli).
+                });
+                
+                if (res.redirected) {
+                    window.location.href = res.url;
+                } else {
+                    const data = await res.json();
+                    if(data.success) { 
+                        showToast("Bilgiler başarıyla güncellendi!", "success"); 
+                        setTimeout(() => location.reload(), 1500); 
+                    } else { 
+                        showToast("Hata: " + data.message, "error"); 
+                    }
+                }
+            } catch(e) { 
+                showToast("Sunucu hatası oluştu.", "error"); 
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // --- 5. RANDEVU İPTALİ (ONAY KUTUSU) ---
+        function askCancel(id) {
+            const container = document.getElementById('toast-container');
+            const confirmBox = document.createElement('div');
+            confirmBox.className = 'confirm-box';
+            confirmBox.innerHTML = `
+                <i class="fa-solid fa-circle-exclamation" style="color:#f59e0b; font-size:1.5rem; margin-top:2px;"></i>
+                <div>
+                    <h4 style="margin:0 0 5px 0;">Emin misiniz?</h4>
+                    <p style="margin:0 0 10px 0; color:#64748b; font-size:0.9rem;">Bu işlem geri alınamaz.</p>
+                    <div style="display:flex; gap:10px;">
+                        <button onclick="performCancel('${id}', this)" class="btn-yes">Evet, İptal Et</button>
+                        <button onclick="this.closest('.confirm-box').remove()" class="btn-no">Vazgeç</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(confirmBox);
+        }
+
+        async function performCancel(id, btnElement) {
+            btnElement.innerText = "...";
+            try {
+                const res = await fetch('/api/appointment/cancel', { 
+                    method: 'POST', 
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'CSRF-Token': csrfToken // [ÖNEMLİ] Header ile token gönderimi
+                    }, 
+                    body: JSON.stringify({ id }) 
+                });
+                const data = await res.json();
+                btnElement.closest('.confirm-box').remove();
+                if(data.success) { showToast("Randevu iptal edildi.", "success"); setTimeout(() => location.reload(), 1000); }
+                else showToast(data.message, "error");
+            } catch(e) { showToast("Hata oluştu.", "error"); }
+        }
+    </script>
+</body>
+</html>

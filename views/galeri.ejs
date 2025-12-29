@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galeri | Uzun Tıp Merkezi</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-page: #f8fafc;
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            margin: 0; 
+            background-color: var(--bg-page);
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+        }
+
+        /* HEADER ALANI */
+        .gallery-header {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-header h1 { font-size: 3rem; margin: 0; font-weight: 800; letter-spacing: -1px; }
+        .gallery-header p { font-size: 1.1rem; opacity: 0.8; margin-top: 10px; }
+
+        /* GALERİ KONTEYNER */
+        .gallery-section {
+            max-width: 1400px;
+            margin: -40px auto 60px;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* MODERN KART TASARIMI */
+        .gallery-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+            animation: cardAppear 0.6s ease-out backwards;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12);
+            border-color: var(--primary);
+        }
+
+        /* Resim Alanı */
+        .card-img-wrapper {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Bilgi Alanı (Alt Kısım) */
+        .card-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-info .tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* MODAL */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); justify-content: center; align-items: center; }
+        .modal img { max-width: 90%; max-height: 85%; border-radius: 20px; box-shadow: 0 0 50px rgba(0,0,0,0.5); border: 4px solid #fff; }
+        .close-modal { position: absolute; top: 25px; right: 35px; color: white; font-size: 45px; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: var(--primary); transform: rotate(90deg); }
+
+        /* FOOTER */
+        .main-footer { background: #0f172a; color: white; padding: 60px 0 30px; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h3 { font-size: 1.1rem; margin-bottom: 20px; color: #fff; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; line-height: 2.5; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; padding-top: 25px; color: #64748b; font-size: 0.85rem; }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <header class="gallery-header">
+        <h1>Hastane Galerimiz</h1>
+        <p>Uzun Tıp Merkezi'nden modern kareler ve teknolojik altyapımız.</p>
+    </header>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <% if(galleryList && galleryList.length > 0) { %>
+                <% galleryList.forEach((img, index) => { %>
+                    <div class="gallery-card" style="--delay: <%= index * 0.1 %>s; animation-delay: var(--delay);" onclick="openModal('<%= img.image %>')">
+                        <div class="card-img-wrapper">
+                            <img src="<%= img.image %>" alt="<%= img.title %>">
+                        </div>
+                        <div class="card-info">
+                            <span class="tag">Hizmet Birimlerimiz</span>
+                            <h3><%= img.title || 'Klinik Görseli' %></h3>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div style="grid-column: 1/-1; text-align: center; padding: 100px 0;">
+                    <i class="fa-regular fa-images" style="font-size: 4rem; color: #cbd5e1; margin-bottom: 20px;"></i>
+                    <p style="color: #64748b; font-size: 1.2rem;">Henüz galeriye bir fotoğraf eklenmedi.</p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <div id="imgModal" class="modal" onclick="this.style.display='none'">
+        <span class="close-modal">&times;</span>
+        <img id="modalImg" src="">
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>UZUN TIP MERKEZİ</h3>
+                <p style="font-size: 0.9rem; color: #94a3b8;">Sağlığınız bizim için önceliktir. Uzman kadromuzla yanınızdayız.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Hızlı Menü</h3>
+                <ul class="footer-links">
+                    <li><a href="/home">Anasayfa</a></li>
+                    <li><a href="/hakkimizda">Hakkımızda</a></li>
+                    <li><a href="/doktorlar">Doktorlarımız</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Bize Ulaşın</h3>
+                <p style="font-size: 0.9rem; color: #94a3b8;"><i class="fa-solid fa-phone" style="color:var(--primary)"></i> +90 312 000 00 00</p>
+                <p style="font-size: 0.9rem; color: #94a3b8;"><i class="fa-solid fa-envelope" style="color:var(--primary)"></i> info@uzuntip.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Uzun Tıp Merkezi. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imgModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

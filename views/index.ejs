@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzun Tıp Merkezi | Sağlık Portalı</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #06b6d4;
+            --glass-bg: rgba(255, 255, 255, 0.08); /* Daha şeffaf */
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-light: #f8fafc;
+            --card-hover: rgba(255, 255, 255, 0.95);
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            /* Scroll çıkmasını engellemek ama sığmazsa izin vermek için */
+            min-height: 100vh; 
+        }
+
+        /* --- ARKA PLAN YAPISI --- */
+        .background-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .bg-image {
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop') no-repeat center center/cover;
+            filter: blur(8px);
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.85) 100%);
+        }
+
+        .particles {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            animation: particleMove 60s linear infinite;
+        }
+
+        @keyframes particleMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        /* --- İÇERİK ALANI --- */
+        .main-container {
+            min-height: 100vh; /* height yerine min-height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        /* Başlık Alanı */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 40px; /* Azaltıldı */
+            color: var(--text-light);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo-box {
+            width: 70px; height: 70px; /* Küçültüldü */
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .logo-box i { font-size: 2.5rem; color: var(--accent); }
+
+        .brand-header h1 {
+            font-size: 2.8rem; /* Küçültüldü */
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(to right, #fff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .brand-header p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Kartlar Alanı */
+        .cards-wrapper {
+            display: flex;
+            gap: 25px; /* Boşluk azaltıldı */
+            width: 100%;
+            max-width: 800px; /* Genişlik daraltıldı */
+            perspective: 1000px;
+        }
+
+        .entry-card {
+            flex: 1;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px; /* Oval azaltıldı */
+            padding: 40px 25px; /* İç boşluklar azaltıldı */
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .entry-card:nth-child(2) { animation-delay: 0.15s; }
+
+        .entry-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-8px); /* Zıplama azaltıldı */
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .entry-card:hover h2, 
+        .entry-card:hover p { color: #1e293b; }
+
+        .entry-card:hover .icon-circle {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .icon-circle {
+            width: 65px; height: 65px; /* Küçültüldü */
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--accent);
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .entry-card h2 { margin: 0 0 10px; font-size: 1.5rem; font-weight: 700; transition: 0.3s; }
+        .entry-card p { font-size: 0.95rem; color: #94a3b8; line-height: 1.5; margin-bottom: 30px; transition: 0.3s; }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 30px; /* Küçültüldü */
+            border-radius: 50px;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .entry-card:hover .action-btn {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            width: 100%; /* Tam genişlik yerine %100'e yakın */
+            max-width: 200px;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .patient-card:hover .action-btn { background: #10b981; border-color: #10b981; }
+        .patient-card:hover .icon-circle { background: #10b981; color: white; }
+
+        .footer {
+            position: absolute; bottom: 20px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- AKILLI ORANTILAMA (Laptoplar için) --- */
+        @media (max-height: 800px) {
+            .logo-box { width: 50px; height: 50px; margin-bottom: 10px; }
+            .logo-box i { font-size: 1.8rem; }
+            .brand-header { margin-bottom: 25px; }
+            .brand-header h1 { font-size: 2.2rem; }
+            .entry-card { padding: 30px 20px; }
+            .icon-circle { width: 50px; height: 50px; font-size: 1.5rem; margin-bottom: 15px; }
+            .entry-card h2 { font-size: 1.3rem; }
+            .entry-card p { font-size: 0.9rem; margin-bottom: 20px; }
+            .action-btn { padding: 10px 25px; font-size: 0.8rem; }
+        }
+
+        /* --- MOBİL UYUMLULUK --- */
+        @media (max-width: 768px) {
+            .cards-wrapper { flex-direction: column; width: 100%; }
+            .entry-card { padding: 30px; }
+            .footer { position: relative; margin-top: 30px; }
+            .main-container { height: auto; padding: 40px 20px; justify-content: flex-start; }
+        }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="background-wrapper">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+        <div class="particles"></div>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="brand-header">
+            <div class="logo-box">
+                <i class="fa-solid fa-staff-snake"></i>
+            </div>
+            <h1>Uzun Tıp Merkezi</h1>
+            <p>Geleceğin Sağlık Teknolojileri ve Güvenli Hizmet</p>
+        </div>
+
+        <div class="cards-wrapper">
+            
+            <a href="/patient/auth" class="entry-card patient-card">
+                <div class="icon-circle">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h2>Hasta Portalı</h2>
+                <p>Randevu alma, sonuç görüntüleme ve kişisel sağlık takibi için giriş yapın.</p>
+                <span class="action-btn">GİRİŞ YAP</span>
+            </a>
+
+            <a href="/auth" class="entry-card admin-card">
+                <div class="icon-circle">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h2>Personel Girişi</h2>
+                <p>Doktor ve idari personel paneli. Kurumsal işlemler için güvenli giriş.</p>
+                <span class="action-btn">YETKİLİ GİRİŞİ</span>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            &copy; 2025 Uzun Tıp Merkezi. Tüm Hakları Saklıdır.
+        </div>
+    </div>
+
+</body>
+</html>

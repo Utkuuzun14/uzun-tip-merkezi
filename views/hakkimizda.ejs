@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda | Uzun Tıp Merkezi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css"> 
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+
+    <style>
+        /* --- GENEL AYARLAR (İletişim Sayfasıyla Uyumlu) --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --dark: #1e293b; /* İletişim sayfasıyla aynı dark renk */
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --shadow-lg: 0 20px 50px -10px rgba(0,0,0,0.15);
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--light-bg); 
+            color: var(--dark); 
+            margin: 0;
+            overflow-x: hidden;
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+
+        /* --- 1. HERO SECTION (Başlık Alanı) --- */
+        .page-header {
+            position: relative;
+            height: 350px; /* Biraz daha kompakt */
+            background: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 50px 50px; /* Yuvarlak kenar uyumu */
+            overflow: hidden;
+            margin-bottom: 80px;
+        }
+        .page-header::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* İletişim sayfasındaki gradient tonu */
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.8));
+        }
+        .header-content { position: relative; z-index: 2; max-width: 800px; padding: 0 20px; animation: fadeInUp 1s ease; }
+        .page-title { font-size: 3rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+        .breadcrumb { font-size: 1rem; opacity: 0.8; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        
+        /* --- 2. HİKAYEMİZ --- */
+        .story-section { padding: 0 5% 100px; max-width: 1300px; margin: 0 auto; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        
+        .story-images { position: relative; padding-left: 30px; padding-bottom: 30px; }
+        .img-main { width: 100%; border-radius: 30px; box-shadow: var(--shadow-lg); position: relative; z-index: 1; }
+        .img-small {
+            position: absolute; bottom: 0; left: 0; width: 55%; 
+            border-radius: 20px; border: 8px solid var(--light-bg);
+            box-shadow: var(--shadow-lg); z-index: 2;
+            animation: float 4s ease-in-out infinite;
+        }
+        .exp-badge {
+            position: absolute; top: 40px; right: -30px;
+            background: var(--white); padding: 25px; border-radius: 20px;
+            box-shadow: var(--shadow-lg); z-index: 3;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; border-left: 5px solid var(--primary);
+        }
+        .exp-badge strong { font-size: 3rem; line-height: 1; color: var(--primary); font-weight: 800; }
+        .exp-badge span { font-size: 0.9rem; color: var(--secondary); font-weight: 600; text-transform: uppercase; }
+
+        .story-content h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 25px; line-height: 1.2; color: var(--dark); }
+        .story-content p { font-size: 1.05rem; color: var(--secondary); line-height: 1.7; margin-bottom: 20px; }
+        
+        .check-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .check-item { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--dark); }
+        .check-item i { color: #10b981; background: #ecfdf5; padding: 5px; border-radius: 50%; }
+
+        /* --- 3. SAYAÇLAR --- */
+        .counter-section { background: var(--primary); color: white; padding: 60px 5%; border-radius: 30px; margin: 0 5% 100px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .counter-section::before { content:''; position: absolute; top:0; right:0; width:300px; height:100%; background:rgba(255,255,255,0.1); transform: skewX(-20deg); }
+        .counter-grid { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px; text-align: center; position: relative; z-index: 2; }
+        .counter-item i { font-size: 2.5rem; margin-bottom: 10px; opacity: 0.8; }
+        .counter-num { font-size: 3rem; font-weight: 800; display: block; }
+        .counter-label { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+
+        /* --- 4. MİSYON & VİZYON --- */
+        .mv-section { padding: 0 5% 100px; max-width: 1300px; margin: 0 auto; }
+        .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .mv-card {
+            background: white; padding: 50px; border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .mv-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+        .mv-card::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:5px; background:var(--primary); transform:scaleX(0); transition:0.4s; transform-origin: left; }
+        .mv-card:hover::after { transform:scaleX(1); }
+        .mv-icon { width: 70px; height: 70px; background: #eff6ff; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary); margin-bottom: 25px; }
+        .mv-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; }
+        .mv-bg-icon { position: absolute; right: -20px; bottom: -30px; font-size: 10rem; opacity: 0.03; color: var(--primary); transform: rotate(-15deg); transition:0.4s; }
+        .mv-card:hover .mv-bg-icon { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
+
+        /* --- 5. TIMELINE --- */
+        .timeline-section { padding: 0 5% 100px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .section-header { margin-bottom: 60px; }
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline::before { content:''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #e2e8f0; transform: translateX(-50%); }
+        .timeline-item { display: flex; justify-content: flex-end; padding-right: 50px; position: relative; margin-bottom: 50px; width: 50%; }
+        .timeline-item:nth-child(even) { align-self: flex-end; justify-content: flex-start; padding-right: 0; padding-left: 50px; margin-left: auto; }
+        .timeline-dot { position: absolute; right: -8px; top: 0; width: 16px; height: 16px; background: var(--primary); border-radius: 50%; border: 4px solid white; box-shadow: 0 0 0 2px var(--primary); z-index: 2; }
+        .timeline-item:nth-child(even) .timeline-dot { right: auto; left: -8px; }
+        .timeline-content { text-align: right; }
+        .timeline-item:nth-child(even) .timeline-content { text-align: left; }
+        .t-year { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 5px; }
+
+        /* --- 6. BAŞHEKİM --- */
+        .chief-section { padding: 100px 5%; background: white; margin-bottom: 0; }
+        .chief-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: center; }
+        .chief-img-box { position: relative; }
+        .chief-img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); filter: grayscale(20%); transition: 0.4s; }
+        .chief-section:hover .chief-img { filter: grayscale(0%); transform: scale(1.02); }
+        .quote-icon { position: absolute; bottom: -30px; right: -30px; width: 80px; height: 80px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 5px solid white; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+
+        /* --- 7. CTA --- */
+        .cta-section { padding: 80px 5%; margin: 0 5%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 40px 40px 0 0; text-align: center; color: white; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(255,255,255,0.1) 2px, transparent 2px); background-size: 30px 30px; }
+        .cta-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+        .cta-buttons { display: flex; justify-content: center; gap: 20px; }
+        .btn-white { background: white; color: var(--primary); padding: 18px 40px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .btn-outline-white { background: transparent; color: white; padding: 18px 40px; border-radius: 50px; font-weight: 700; text-decoration: none; border: 2px solid rgba(255,255,255,0.3); transition: 0.3s; }
+        .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+        /* --- FOOTER (İletişim Sayfasıyla Birebir Aynı) --- */
+        .main-footer { background: #0f172a; color: white; padding-top: 60px; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h3 { color: white; margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col p { color: #94a3b8; line-height: 1.6; font-size: 0.9rem; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; text-decoration: none; transition: 0.3s; }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+        .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding: 20px 0; text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 50px; }
+
+        @media (max-width: 900px) {
+            .story-grid, .mv-grid, .chief-container { grid-template-columns: 1fr; }
+            .img-small { width: 40%; }
+            .exp-badge { right: 0; top: auto; bottom: -20px; padding: 15px; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 60px; padding-right: 0; justify-content: flex-start; margin-left: 0; }
+            .timeline-item:nth-child(even) { padding-left: 60px; margin-left: 0; }
+            .timeline-dot { left: 12px; right: auto; }
+            .timeline-item:nth-child(even) .timeline-dot { left: 12px; }
+            .timeline-content, .timeline-item:nth-child(even) .timeline-content { text-align: left; }
+            .chief-text { order: -1; text-align: center; }
+            .quote-icon { right: 20px; }
+            .cta-buttons { flex-direction: column; }
+        }
+
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <header class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Hakkımızda</h1>
+            <div class="breadcrumb">
+                <a href="/" style="color:white; text-decoration:none;">Anasayfa</a> 
+                <i class="fa-solid fa-chevron-right" style="font-size:0.8rem; margin:0 10px;"></i> 
+                <span>Kurumsal</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="story-section">
+        <div class="story-grid">
+            <div class="story-images">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Hastane Binası" class="img-main">
+                <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Doktorlar" class="img-small">
+                <div class="exp-badge">
+                    <strong>20</strong>
+                    <span>Yıllık<br>Tecrübe</span>
+                </div>
+            </div>
+
+            <div class="story-content">
+                <span style="color:var(--primary); font-weight:700; letter-spacing:1px; text-transform:uppercase;">UZUN TIP MERKEZİ</span>
+                <h2>Sağlığınız İçin <br>Modern ve Güvenilir Çözümler</h2>
+                <p>
+                    2005 yılında "Önce İnsan" felsefesiyle çıktığımız bu yolda, bugün bölgenin en kapsamlı ve teknolojik sağlık merkezi olmanın haklı gururunu yaşıyoruz.
+                </p>
+                <p>
+                    Kurulduğumuz günden beri etik değerlerden ödün vermeden, bilimsel gelişmeleri yakından takip ederek ve teknolojiyi insan sağlığı için en verimli şekilde kullanarak hizmet veriyoruz. Amacımız sadece hastalıkları iyileştirmek değil, toplumun yaşam kalitesini artırmaktır.
+                </p>
+
+                <ul class="check-list">
+                    <li class="check-item"><i class="fa-solid fa-check"></i> Alanında Uzman Hekim Kadrosu</li>
+                    <li class="check-item"><i class="fa-solid fa-check"></i> Uluslararası Akreditasyon</li>
+                    <li class="check-item"><i class="fa-solid fa-check"></i> 7/24 Acil Sağlık Hizmeti</li>
+                    <li class="check-item"><i class="fa-solid fa-check"></i> Hasta Odaklı Yaklaşım</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="counter-section">
+        <div class="counter-grid">
+            <div class="counter-item">
+                <i class="fa-solid fa-hospital-user"></i>
+                <span class="counter-num"><%= stats.patients %>+</span>
+                <span class="counter-label">Toplam Hasta</span>
+            </div>
+            <div class="counter-item">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span class="counter-num"><%= stats.doctors %></span>
+                <span class="counter-label">Uzman Hekim</span>
+            </div>
+            <div class="counter-item">
+                <i class="fa-solid fa-bed-pulse"></i>
+                <span class="counter-num"><%= stats.departments %></span>
+                <span class="counter-label">Tıbbi Birim</span>
+            </div>
+            <div class="counter-item">
+                <i class="fa-regular fa-face-smile"></i>
+                <span class="counter-num">%<%= stats.satisfaction %></span>
+                <span class="counter-label">Memnuniyet</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="mv-section">
+        <div class="mv-grid">
+            <div class="mv-card">
+                <i class="fa-solid fa-bullseye mv-bg-icon"></i>
+                <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <h3 class="mv-title">Misyonumuz</h3>
+                <p class="mv-text" style="color:var(--secondary);">
+                    Etik değerlere bağlı kalarak, hasta haklarına saygılı, güvenilir, ulaşılabilir ve kaliteli sağlık hizmetini toplumun her kesimine ulaştırmak. Teknolojiyi ve bilimi insan sağlığı için en verimli şekilde kullanarak, hastalarımıza şifa dağıtmak.
+                </p>
+            </div>
+            <div class="mv-card">
+                <i class="fa-solid fa-eye mv-bg-icon"></i>
+                <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3 class="mv-title">Vizyonumuz</h3>
+                <p class="mv-text" style="color:var(--secondary);">
+                    Tıp alanındaki ulusal ve uluslararası yenilikleri takip eden, sunduğu hizmet kalitesiyle referans gösterilen, hasta ve çalışan memnuniyetini en üst düzeyde tutan, Türkiye'nin öncü sağlık merkezlerinden biri olmak.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="section-header">
+            <span style="color:var(--primary); font-weight:700;">BAŞARI HİKAYEMİZ</span>
+            <h2 style="font-size:2.5rem; color:var(--dark);">Yolculuğumuz</h2>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="t-year">2005</span>
+                    <h4 class="t-title">Kuruluş</h4>
+                    <p class="t-text">Uzun Tıp Merkezi, küçük bir poliklinik olarak Ankara'da hizmet vermeye başladı.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="t-year">2010</span>
+                    <h4 class="t-title">İlk Büyük Genişleme</h4>
+                    <p class="t-text">Hizmet binamızı büyüterek, cerrahi birimlerimizi ve yatak kapasitemizi artırdık.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="t-year">2018</span>
+                    <h4 class="t-title">Teknoloji Yatırımı</h4>
+                    <p class="t-text">Tüm görüntüleme ve laboratuvar cihazlarımızı son teknolojiyle yeniledik.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="t-year">2025</span>
+                    <h4 class="t-title">Geleceğe Bakış</h4>
+                    <p class="t-text">Dijital dönüşümümüzü tamamlayarak, online randevu ve yapay zeka destekli sistemlere geçiş yaptık.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chief-section">
+        <div class="chief-container">
+            <div class="chief-img-box">
+                <img src="/images/bashekim.jpg" alt="Prof. Dr. Utku UZUN" class="chief-img">
+                <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+            </div>
+            <div class="chief-text">
+                <span style="color:var(--primary); font-weight:700; letter-spacing:1px; text-transform:uppercase;">BAŞHEKİMDEN MESAJ</span>
+                <h2 style="font-size:2.5rem; margin:15px 0 25px; color:var(--dark);">Sağlığınız Bize Emanet</h2>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--secondary); font-style:italic;">
+                    "Uzun Tıp Merkezi olarak amacımız, sadece hastalıkları tedavi etmek değil, toplumumuzun sağlık bilincini artırmak ve yaşam kalitesini yükseltmektir. Kapımızdan giren her hasta, kendi ailemizin bir ferdi gibidir. Teknolojinin en son imkanlarını, insani değerlerimizle harmanlayarak sizlere sunmaktan gurur duyuyoruz."
+                </p>
+                <div style="margin-top:30px;">
+                    <strong style="display:block; font-size:1.2rem; color:var(--dark);">Prof. Dr. Utku UZUN</strong>
+                    <span style="color:var(--primary); font-weight:600;">Kurucu & Başhekim</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 style="font-size:3rem; font-weight:800; margin-bottom:20px;">Sağlığınız İçin Geç Kalmayın</h2>
+            <p style="font-size:1.2rem; opacity:0.9; margin-bottom:40px;">Erken teşhis hayat kurtarır. Uzman kadromuzla tanışmak ve muayene olmak için hemen randevunuzu oluşturun.</p>
+            <div class="cta-buttons">
+                <a href="/randevu" class="btn-white">Hemen Randevu Al <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="/iletisim" class="btn-outline-white">Bize Ulaşın</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>UZUN TIP MERKEZİ</h3>
+                <p>Modern tıbbın imkanlarını kullanarak, etik değerlere bağlı, hasta haklarına saygılı ve ulaşılabilir sağlık hizmeti sunuyoruz. Sağlığınız bizim için değerli.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Kurumsal</h3>
+                <ul class="footer-links">
+                    <li><a href="/home"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Anasayfa</a></li>
+                    <li><a href="/hakkimizda"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Hakkımızda</a></li>
+                    <li><a href="/doktorlar"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Doktorlarımız</a></li>
+                    <li><a href="/duyurular"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Haberler</a></li>
+                    <li><a href="/iletisim"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> İletişim</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Hizmetlerimiz</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Acil Servis</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Poliklinikler</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Check-Up</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Radyoloji</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Laboratuvar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>İletişim</h3>
+                <ul class="footer-links">
+                    <li style="color:#94a3b8; display:flex; gap:10px;"><i class="fa-solid fa-location-dot" style="color:var(--primary); margin-top:5px;"></i> Cumhuriyet Mah. Atatürk Cad. No:123 Çankaya/ANKARA</li>
+                    <li><a href="tel:+903120000000"><i class="fa-solid fa-phone" style="color:var(--primary);"></i> +90 312 000 00 00</a></li>
+                    <li><a href="mailto:info@uzuntip.com"><i class="fa-solid fa-envelope" style="color:var(--primary);"></i> info@uzuntip.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Uzun Tıp Merkezi. Tüm hakları saklıdır. | KVKK Aydınlatma Metni</p>
+        </div>
+    </footer>
+
+</body>
+</html>

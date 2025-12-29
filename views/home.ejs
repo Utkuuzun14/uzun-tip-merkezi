@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzun Tıp Merkezi | Sağlığınız Güvende</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/style.css"> 
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --accent: #06b6d4;
+            --success: #10b981;
+            
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 40px -10px rgba(37, 99, 235, 0.1);
+            --shadow-hover: 0 20px 50px -10px rgba(37, 99, 235, 0.2);
+        }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--light); 
+            color: var(--dark); 
+            overflow-x: hidden; 
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px; 
+        }
+        
+        /* --- 1. HERO SECTION --- */
+        .hero-wrapper {
+            background: linear-gradient(120deg, #ffffff 0%, #eff6ff 100%);
+            padding: 80px 5% 140px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0 0 80px 80px;
+            position: relative;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.6; z-index: 0; }
+        .blob-1 { top: -50px; right: -50px; width: 300px; height: 300px; background: #bfdbfe; }
+        .blob-2 { bottom: 50px; left: 10%; width: 200px; height: 200px; background: #cffafe; }
+
+        .hero-text { flex: 1; max-width: 650px; z-index: 2; animation: slideRight 0.8s ease; }
+        .hero-text h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -1.5px; color: var(--dark); }
+        .hero-text span { color: var(--primary); position: relative; }
+        .hero-text span::after { content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 10px; background: rgba(37, 99, 235, 0.15); z-index: -1; transform: skewX(-15deg); }
+        .hero-text p { font-size: 1.2rem; color: var(--secondary); margin-bottom: 40px; line-height: 1.7; max-width: 500px; }
+        
+        .btn-group { display: flex; gap: 20px; }
+        .btn { padding: 18px 40px; border-radius: 16px; font-weight: 700; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; border: none; font-size: 1.05rem; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4); }
+        .btn-outline { background: white; color: var(--dark); border: 2px solid #e2e8f0; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+
+        .hero-img { flex: 1; display: flex; justify-content: flex-end; position: relative; z-index: 1; animation: slideLeft 0.8s ease; }
+        .hero-img img { max-width: 100%; width: 550px; border-radius: 40px; box-shadow: 30px 30px 0px rgba(37, 99, 235, 0.1); position: relative; z-index: 2; }
+
+        /* --- 2. STATS --- */
+        .stats-container { display: flex; justify-content: center; gap: 40px; margin-top: -120px; padding: 0 20px; position: relative; z-index: 10; flex-wrap: wrap; }
+        .stat-box { background: var(--white); padding: 35px 45px; border-radius: 24px; box-shadow: var(--shadow-md); text-align: center; min-width: 220px; border-top: 5px solid var(--primary); transition: 0.3s; animation: fadeInUp 0.8s ease; }
+        .stat-box:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .stat-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; background: #eff6ff; width: 70px; height: 70px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .stat-number { font-size: 2.8rem; font-weight: 800; color: var(--dark); display: block; line-height: 1; margin-bottom: 5px; }
+        .stat-label { color: var(--secondary); font-weight: 600; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- 3. SPLIT FEATURES SECTION --- */
+        .split-section { padding: 120px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1300px; margin: 0 auto; }
+        
+        .split-image { position: relative; }
+        .split-image img { width: 100%; border-radius: 30px; box-shadow: var(--shadow-md); transition: 0.3s; }
+        .split-image::before { content: ''; position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 2px solid var(--primary); border-radius: 30px; z-index: -1; }
+        .split-image:hover img { transform: scale(1.02); }
+
+        .split-content h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+        .split-content p { color: var(--secondary); font-size: 1.1rem; margin-bottom: 30px; line-height: 1.6; }
+        
+        .feature-list { list-style: none; padding: 0; }
+        .feature-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .feature-icon { width: 30px; height: 30px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; margin-top: 3px; }
+        .feature-text h4 { margin: 0 0 5px; font-size: 1.1rem; font-weight: 700; }
+        .feature-text p { margin: 0; font-size: 0.95rem; color: var(--secondary); }
+
+        /* --- 4. SERVICES (CARDS) --- */
+        .section { padding: 100px 5%; position: relative; }
+        .section-header { text-align: center; margin-bottom: 70px; max-width: 750px; margin-left: auto; margin-right: auto; }
+        .section-tag { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .section-title { font-size: 3rem; font-weight: 800; color: var(--dark); margin-bottom: 20px; letter-spacing: -1px; line-height: 1.2; }
+        .section-desc { color: var(--secondary); font-size: 1.15rem; line-height: 1.8; }
+
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--white); border-radius: 24px; padding: 40px 30px; text-align: left;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-decoration: none; color: var(--dark);
+            border: 1px solid transparent; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; z-index: 1;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .s-icon-box { width: 70px; height: 70px; background: #eff6ff; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--primary); margin-bottom: 25px; transition: 0.4s; }
+        .service-card:hover .s-icon-box { background: var(--primary); color: white; transform: scale(1.1) rotate(5deg); }
+        .s-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 10px; transition: 0.3s; }
+        .service-card:hover .s-title { color: var(--primary); }
+        .s-desc { font-size: 0.95rem; color: var(--secondary); line-height: 1.6; margin-bottom: 20px; }
+        .s-link { font-size: 0.9rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .service-card:hover .s-link i { transform: translateX(5px); }
+
+        /* --- 6. TESTIMONIALS --- */
+        .testimonials-section { background-color: #ffffff; border-radius: 80px 80px 0 0; margin-top: 60px; padding-top: 140px; }
+        .comment-box { background: var(--light); max-width: 800px; margin: 0 auto 80px; padding: 60px; border-radius: 40px; text-align: center; position: relative; z-index: 2; }
+        .rating-wrapper { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-direction: row-reverse; }
+        .star-radio { display: none; }
+        .star-label { font-size: 2.5rem; color: #cbd5e1; cursor: pointer; transition: 0.2s; }
+        .star-label:hover, .star-label:hover ~ .star-label, .star-radio:checked ~ .star-label { color: #f59e0b; transform: scale(1.2); }
+        .comment-input { width: 100%; border: 2px solid transparent; background: white; padding: 25px; border-radius: 20px; font-family: inherit; font-size: 1.1rem; resize: none; transition: 0.3s; box-sizing: border-box; box-shadow: var(--shadow-sm); }
+        .comment-input:focus { outline: none; border-color: var(--primary); box-shadow: var(--shadow-md); }
+        
+        .review-card { background: var(--light); border-radius: 24px; padding: 40px; height: 100%; display: flex; flex-direction: column; box-sizing: border-box; position: relative; transition: 0.3s; }
+        .review-card:hover { background: white; box-shadow: var(--shadow-md); transform: scale(1.02); }
+        .review-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .review-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .review-stars { color: #f59e0b; font-size: 1rem; margin-top: 5px; }
+        .review-text { color: var(--secondary); font-size: 1.1rem; line-height: 1.7; flex: 1; font-style: italic; }
+        .review-quote-icon { position: absolute; bottom: 30px; right: 30px; font-size: 4rem; color: #e2e8f0; font-family: serif; opacity: 0.5; }
+
+        @media (max-width: 900px) {
+            .hero-wrapper { flex-direction: column; text-align: center; padding-top: 40px; border-radius: 0 0 40px 40px; }
+            .hero-text { margin-bottom: 50px; }
+            .hero-text h1 { font-size: 3rem; }
+            .btn-group { justify-content: center; }
+            .hero-img img { width: 100%; max-width: 450px; }
+            .stats-container { margin-top: -60px; gap: 20px; }
+            .stat-box { width: 100%; padding: 25px; }
+            .split-section { grid-template-columns: 1fr; text-align: center; }
+            .feature-item { align-items: center; text-align: left; } 
+        }
+
+        @keyframes slideRight { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes slideLeft { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <section class="hero-wrapper">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="hero-text">
+            <span style="color:var(--primary); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; display:block;">Sağlığınızın Güvencesi</span>
+            <h1>Geleceğin Sağlık <br><span>Hizmetleri Bugün</span></h1>
+            <p>Modern tıp teknolojisi, tecrübeli uzman kadromuz ve insan odaklı yaklaşımımızla sağlığınız için en iyisini sunuyoruz.</p>
+            <div class="btn-group">
+                <a href="/randevu" class="btn btn-primary"><i class="fa-regular fa-calendar-check"></i> Randevu Al</a>
+                <a href="/doktorlar" class="btn btn-outline"><i class="fa-solid fa-user-doctor"></i> Hekimlerimiz</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="https://img.freepik.com/free-photo/smiling-doctor-with-stethoscope-isolated-grey_651396-974.jpg?w=900" alt="Uzman Doktor">
+        </div>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-box" style="border-top-color: var(--primary);">
+            <div class="stat-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+            <span class="stat-number"><%= locals.stats ? stats.patients : 0 %>+</span>
+            <span class="stat-label">Mutlu Hasta</span>
+        </div>
+        <div class="stat-box" style="border-top-color: var(--accent);">
+            <div class="stat-icon" style="color: var(--accent); background:#ecfeff;"><i class="fa-solid fa-user-doctor"></i></div>
+            <span class="stat-number"><%= locals.stats ? stats.doctors : 0 %></span>
+            <span class="stat-label">Uzman Hekim</span>
+        </div>
+        <div class="stat-box" style="border-top-color: var(--success);">
+            <div class="stat-icon" style="color: var(--success); background:#ecfdf5;"><i class="fa-solid fa-hospital"></i></div>
+            <span class="stat-number"><%= locals.stats ? stats.departments : 0 %></span>
+            <span class="stat-label">Tıbbi Birim</span>
+        </div>
+    </div>
+
+    <section class="split-section">
+        <div class="split-image">
+            <img src="https://img.freepik.com/free-photo/team-young-specialist-doctors-standing-corridor-hospital_1303-21199.jpg?w=900" alt="Profesyonel Doktor Ekibi">
+        </div>
+        <div class="split-content">
+            <span style="color:var(--primary); font-weight:700; letter-spacing:2px; font-size:0.9rem;">NEDEN BİZ?</span>
+            <h2>Sağlığınız İçin <br>En Doğru Seçim</h2>
+            <p>Hastanemiz, uluslararası kalite standartlarında hizmet anlayışı ve hasta odaklı yaklaşımıyla bölgenin en güvenilir sağlık merkezidir.</p>
+            
+            <ul class="feature-list">
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="feature-text">
+                        <h4>İleri Teknoloji</h4>
+                        <p>Son teknoloji MR, Tomografi ve Laboratuvar cihazları.</p>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="feature-text">
+                        <h4>Uzman Kadro</h4>
+                        <p>Her biri alanında deneyimli akademik hekim kadrosu.</p>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="feature-text">
+                        <h4>7/24 Acil Servis</h4>
+                        <p>Tam donanımlı ambulans ve acil müdahale ekipleri.</p>
+                    </div>
+                </li>
+            </ul>
+            
+            <a href="/hakkimizda" class="btn btn-outline" style="margin-top:20px;">Daha Fazla Bilgi</a>
+        </div>
+    </section>
+
+    <section class="section" style="background-color: transparent;">
+        <div class="section-header">
+            <span class="section-tag">BÖLÜMLERİMİZ</span>
+            <h2 class="section-title">Tıbbi Birimlerimiz</h2>
+            <p class="section-desc">Hastanemizde hizmet veren uzmanlık alanları ve poliklinikler.</p>
+        </div>
+
+        <div class="service-grid">
+            <% if(locals.departmentList && departmentList.length > 0) { %>
+                <% 
+                    // BÖLÜM AÇIKLAMALARI SÖZLÜĞÜ
+                    const descriptions = {
+                        "Kardiyoloji": "Kalp sağlığınız için gelişmiş ekokardiyografi, anjiyo ve rehabilitasyon hizmetleri.",
+                        "Nöroloji": "Baş ağrısı, epilepsi, inme ve sinir sistemi hastalıklarında uzman tanı.",
+                        "Dahiliye": "Şeker, tansiyon, tiroid ve metabolik hastalıkların takibi ve tedavisi.",
+                        "Göz Hastalıkları": "Katarakt, lazer tedavileri ve kapsamlı göz muayenesi teknolojileri.",
+                        "Ortopedi": "Eklem ağrıları, kırık tedavileri, spor yaralanmaları ve protez cerrahisi.",
+                        "Çocuk Sağlığı": "Çocuklarınızın gelişim takibi, aşılamaları ve hastalıkları için şefkatli uzmanlar.",
+                        "Dermatoloji": "Akne, egzama, sedef tedavileri ve modern estetik dermatoloji uygulamaları.",
+                        "Diş Polikliniği": "İmplant, zirkonyum, gülüş tasarımı ve genel diş sağlığı hizmetleri.",
+                        "Genel Cerrahi": "Minimal invaziv yöntemlerle laparoskopik cerrahi ve operasyonlar.",
+                        "Kulak Burun Boğaz": "Endoskopik muayene, işitme testleri ve estetik burun cerrahisi.",
+                        "Psikiyatri": "Ruh sağlığınız için profesyonel destek, terapi ve danışmanlık."
+                    };
+                %>
+
+                <% departmentList.forEach(dept => { %>
+                    <a href="/doktorlar" class="service-card">
+                        <div class="s-icon-box">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3 class="s-title"><%= dept.name %></h3>
+                        
+                        <p class="s-desc">
+                            <%= descriptions[dept.name] || dept.name + " alanında modern tanı yöntemleri ve uzman kadromuzla hizmetinizdeyiz." %>
+                        </p>
+                        
+                        <span class="s-link">İncele <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                <% }) %>
+            <% } else { %>
+                <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background:white; border-radius:20px; box-shadow:var(--shadow-sm);">
+                    <i class="fa-solid fa-hospital-user" style="font-size: 4rem; color:#cbd5e1; margin-bottom: 20px;"></i>
+                    <p style="color:#64748b; font-size:1.2rem;">Henüz poliklinik eklenmemiştir.</p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <section class="section testimonials-section">
+        <div class="section-header">
+            <span class="section-tag">SİZDEN GELENLER</span>
+            <h2 class="section-title">Hasta Deneyimleri</h2>
+            <p class="section-desc">Hizmetlerimizden yararlanan hastalarımızın değerli görüşleri.</p>
+        </div>
+
+        <% if(locals.isPatient) { %>
+            <div class="comment-box">
+                <h3 style="margin-bottom:10px; font-weight:800; font-size:1.8rem;">Deneyiminizi Paylaşın</h3>
+                <p style="color:var(--secondary); margin-bottom:30px;">Görüşleriniz hizmet kalitemizi artırmamız için çok değerli.</p>
+                
+                <form id="commentForm">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    
+                    <div class="rating-wrapper">
+                        <input type="radio" name="rating" id="s5" value="5" class="star-radio"><label for="s5" class="star-label">★</label>
+                        <input type="radio" name="rating" id="s4" value="4" class="star-radio"><label for="s4" class="star-label">★</label>
+                        <input type="radio" name="rating" id="s3" value="3" class="star-radio"><label for="s3" class="star-label">★</label>
+                        <input type="radio" name="rating" id="s2" value="2" class="star-radio"><label for="s2" class="star-label">★</label>
+                        <input type="radio" name="rating" id="s1" value="1" class="star-radio"><label for="s1" class="star-label">★</label>
+                    </div>
+
+                    <textarea name="message" class="comment-input" rows="3" placeholder="Deneyiminizi buraya yazın..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:25px; padding:20px; font-size:1.1rem;">Yorumu Gönder</button>
+                </form>
+            </div>
+        <% } else { %>
+            <div style="text-align:center; margin-bottom:80px;">
+                <div style="background:white; display:inline-block; padding:20px 50px; border-radius:50px; box-shadow:var(--shadow-md);">
+                    <i class="fa-solid fa-lock" style="color:var(--secondary); margin-right:10px;"></i>
+                    <span style="color:var(--dark); font-weight:500;">Yorum yapabilmek için <a href="/patient/auth" style="color:var(--primary); font-weight:800; text-decoration:none;">Giriş Yapmalısınız</a>.</span>
+                </div>
+            </div>
+        <% } %>
+
+        <div class="swiper commentSwiper">
+            <div class="swiper-wrapper">
+                <% if(locals.commentList && commentList.length > 0) { %>
+                    <% commentList.forEach(comment => { %>
+                        <div class="swiper-slide">
+                            <div class="review-card">
+                                <div class="review-quote-icon">“</div>
+                                <div class="review-header">
+                                    <img src="<%= comment.image || '/images/default-user.png' %>" class="review-img" onerror="this.src='/images/default-user.png'">
+                                    <div>
+                                        <strong style="display:block; color:var(--dark); font-size:1.2rem;"><%= comment.name %></strong>
+                                        <div class="review-stars"><%= '★'.repeat(comment.rating) %></div>
+                                    </div>
+                                </div>
+                                <p class="review-text"><%= comment.comment %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="swiper-slide">
+                        <div class="review-card" style="text-align:center; justify-content:center; align-items:center;">
+                            <p style="color:var(--secondary); font-style:normal;">Henüz yorum yapılmamış. İlk yorumu siz yapın!</p>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+            <div class="swiper-pagination" style="position:relative; margin-top:50px;"></div>
+        </div>
+    </section>
+
+    <footer style="background:var(--dark); color:white; padding: 100px 10% 40px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 60px; max-width:1300px; margin:0 auto;">
+            <div>
+                <h3 style="font-size:1.8rem; margin-bottom:25px; color:var(--primary); font-weight:800; letter-spacing:-1px;">UZUN TIP</h3>
+                <p style="opacity:0.7; line-height:1.8; margin-bottom:25px;">2015 yılından beri sağlığınız için modern çözümler üretiyoruz. Güveninizin eseri olmaya devam ediyoruz.</p>
+                <div style="display:flex; gap:15px;">
+                    <a href="#" style="background:rgba(255,255,255,0.1); width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:white; transition:0.3s;"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" style="background:rgba(255,255,255,0.1); width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:white; transition:0.3s;"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="background:rgba(255,255,255,0.1); width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:white; transition:0.3s;"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom:25px; font-size:1.2rem; font-weight:700;">Hızlı Erişim</h4>
+                <ul style="list-style:none; padding:0; opacity:0.8; line-height:2.5;">
+                    <li><a href="/" style="color:white; text-decoration:none; transition:0.3s;">Anasayfa</a></li>
+                    <li><a href="/doktorlar" style="color:white; text-decoration:none; transition:0.3s;">Doktorlarımız</a></li>
+                    <li><a href="/randevu" style="color:white; text-decoration:none; transition:0.3s;">Randevu Al</a></li>
+                    <li><a href="/iletisim" style="color:white; text-decoration:none; transition:0.3s;">İletişim</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom:25px; font-size:1.2rem; font-weight:700;">İletişim</h4>
+                <p style="opacity:0.8; margin-bottom:15px; display:flex; gap:10px;"><i class="fa-solid fa-phone" style="color:var(--primary); margin-top:5px;"></i> +90 212 000 00 00</p>
+                <p style="opacity:0.8; margin-bottom:15px; display:flex; gap:10px;"><i class="fa-solid fa-envelope" style="color:var(--primary); margin-top:5px;"></i> info@uzunklinik.com</p>
+                <p style="opacity:0.8; display:flex; gap:10px;"><i class="fa-solid fa-location-dot" style="color:var(--primary); margin-top:5px;"></i> Çankaya / ANKARA</p>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.1); margin-top:80px; padding-top:30px; text-align:center; opacity:0.5; font-size:0.9rem;">
+            © 2025 Uzun Tıp Merkezi. Tüm Hakları Saklıdır.
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        const csrfToken = '<%= csrfToken %>';
+        
+        var swiper = new Swiper(".commentSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: false, 
+            autoplay: { delay: 5000 },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        function showToast(message, type = 'success') {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div'); container.id = 'toast-container'; document.body.appendChild(container);
+            }
+            const toast = document.createElement('div'); toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('fade-out'); setTimeout(() => toast.remove(), 500); }, 4000);
+        }
+
+        const commentForm = document.getElementById('commentForm');
+        const currentUser = {
+            name: "<%= locals.user ? user.fullName : 'Misafir' %>",
+            image: "<%= locals.user && user.image ? user.image : '/images/default-user.png' %>"
+        };
+
+        if(commentForm) {
+            commentForm.onsubmit = async (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                if(!data.rating) { return showToast("Lütfen puan veriniz.", "error"); }
+
+                try {
+                    const res = await fetch('/api/add-comment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'CSRF-Token': csrfToken },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await res.json();
+
+                    if(result.success) {
+                        showToast("Yorumunuz yayınlandı!", 'success');
+                        commentForm.reset();
+
+                        const stars = '★'.repeat(data.rating);
+                        const newSlideHTML = `
+                            <div class="swiper-slide">
+                                <div class="review-card" style="border: 2px solid var(--primary); transform:scale(1.02);">
+                                    <div class="review-quote-icon" style="color:var(--primary);">“</div>
+                                    <div class="review-header">
+                                        <img src="${currentUser.image}" class="review-img" onerror="this.src='/images/default-user.png'">
+                                        <div>
+                                            <strong style="display:block; color:var(--dark); font-size:1.2rem;">${currentUser.name}</strong>
+                                            <div class="review-stars">${stars}</div>
+                                        </div>
+                                    </div>
+                                    <p class="review-text">${data.message}</p>
+                                </div>
+                            </div>
+                        `;
+
+                        swiper.prependSlide(newSlideHTML);
+                        swiper.slideTo(0);
+                        
+                    } else {
+                        showToast(result.message, 'error');
+                    }
+                } catch(err) {
+                    showToast('Bağlantı hatası!', 'error');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

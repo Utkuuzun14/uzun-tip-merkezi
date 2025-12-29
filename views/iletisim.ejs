@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | Uzun Tıp Merkezi</title>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/images/favicon.png" type="image/x-icon">
+    
+    <style>
+        /* Modern İletişim Sayfası Stilleri */
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light-bg: #f8fafc;
+        }
+
+        body { background-color: var(--light-bg); margin: 0; font-family: 'Outfit', sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* Hero (Başlık) Alanı */
+        .page-header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 60px;
+        }
+        .page-header h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 800; }
+        .breadcrumb { opacity: 0.7; font-size: 0.9rem; }
+
+        /* Grid Yapısı */
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Bilgi ve Form oranı */
+            gap: 40px;
+            flex: 1;
+        }
+
+        /* Bilgi Kartları (Sol Taraf) */
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+        .info-box:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-color: var(--primary); }
+        
+        .icon-circle {
+            width: 50px; height: 50px;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .info-content h3 { margin: 0 0 5px; font-size: 1.1rem; color: var(--dark); }
+        .info-content p { margin: 0; color: #64748b; line-height: 1.5; font-size: 0.95rem; }
+
+        /* Form Kartı (Sağ Taraf) */
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .form-header { margin-bottom: 30px; }
+        .form-header h2 { font-size: 1.8rem; margin-bottom: 10px; color: var(--dark); }
+        .form-header p { color: #64748b; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; font-size: 0.9rem; }
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+            background: #f8fafc;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .form-input:focus { border-color: var(--primary); background: white; }
+        
+        .btn-send {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-send:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* Harita */
+        .map-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 5px solid white;
+        }
+
+        /* Footer */
+        .main-footer { background: #0f172a; color: white; padding-top: 60px; margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h3 { color: white; margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col p { color: #94a3b8; line-height: 1.6; font-size: 0.9rem; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: 0.2s; }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; text-decoration: none; transition: 0.3s; }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+        .copyright { border-top: 1px solid rgba(255,255,255,0.1); padding: 20px 0; text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 50px; }
+
+        /* Toast Bildirimi */
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+        .toast {
+            background: white; padding: 15px 25px; border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 10px;
+            display: flex; align-items: center; gap: 10px;
+            animation: slideIn 0.3s ease; border-left: 5px solid;
+            min-width: 300px;
+        }
+        .toast.success { border-color: #10b981; } .toast.success i { color: #10b981; }
+        .toast.error { border-color: #ef4444; } .toast.error i { color: #ef4444; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .fade-out { opacity: 0; transition: 0.5s; }
+
+        @media (max-width: 900px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .info-grid { flex-direction: row; flex-wrap: wrap; }
+            .info-box { flex: 1; min-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>İletişim</h1>
+            <div class="breadcrumb">Anasayfa <i class="fa-solid fa-chevron-right" style="font-size:0.7rem; margin:0 5px;"></i> Bize Ulaşın</div>
+        </div>
+    </header>
+
+    <section class="contact-wrapper">
+        
+        <div class="info-grid">
+            <div class="info-box">
+                <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-content">
+                    <h3>Adresimiz</h3>
+                    <p>Cumhuriyet Mah. Atatürk Cad. No:123<br>Çankaya / ANKARA</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="icon-circle"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-content">
+                    <h3>Telefon</h3>
+                    <p>+90 312 000 00 00<br><span style="font-size:0.85rem; opacity:0.7;">(7/24 Acil)</span></p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="icon-circle"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-content">
+                    <h3>E-Posta</h3>
+                    <p>info@uzuntip.com<br>randevu@uzuntip.com</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="background:#1e293b; color:white; border:none;">
+                <div class="icon-circle" style="background:rgba(255,255,255,0.1); color:white;"><i class="fa-solid fa-clock"></i></div>
+                <div class="info-content">
+                    <h3 style="color:white;">Çalışma Saatleri</h3>
+                    <p style="color:rgba(255,255,255,0.7);">Acil Servis: 7/24<br>Poliklinik: 09:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Bize Yazın</h2>
+                <p>Sorularınız, önerileriniz veya şikayetleriniz için aşağıdaki formu doldurabilirsiniz.</p>
+            </div>
+            
+            <form id="contactForm">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <div class="form-group">
+                    <label>Adınız Soyadınız</label>
+                    <input type="text" id="name" class="form-input" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="form-group">
+                    <label>E-Posta Adresiniz</label>
+                    <input type="email" id="email" class="form-input" required placeholder="ornek@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Mesajınız</label>
+                    <textarea id="message" rows="5" class="form-input" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <button type="submit" class="btn-send">
+                    <i class="fa-solid fa-paper-plane"></i> Mesajı Gönder
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="map-frame">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48994.49272365261!2d32.81223965!3d39.9030392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34f190a9cee59%3A0x2967664f33b66667!2s%C3%87ankaya%2C%20Ankara!5e0!3m2!1str!2str!4v1703673294521!5m2!1str!2str" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>UZUN TIP MERKEZİ</h3>
+                <p>Modern tıbbın imkanlarını kullanarak, etik değerlere bağlı, hasta haklarına saygılı ve ulaşılabilir sağlık hizmeti sunuyoruz. Sağlığınız bizim için değerli.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Kurumsal</h3>
+                <ul class="footer-links">
+                    <li><a href="/home"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Anasayfa</a></li>
+                    <li><a href="/hakkimizda"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Hakkımızda</a></li>
+                    <li><a href="/doktorlar"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Doktorlarımız</a></li>
+                    <li><a href="/duyurular"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Haberler</a></li>
+                    <li><a href="/iletisim"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> İletişim</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Hizmetlerimiz</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Acil Servis</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Poliklinikler</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Check-Up</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Radyoloji</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:0.7rem;"></i> Laboratuvar</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>İletişim</h3>
+                <ul class="footer-links">
+                    <li style="color:#94a3b8; display:flex; gap:10px;"><i class="fa-solid fa-location-dot" style="color:var(--primary); margin-top:5px;"></i> Cumhuriyet Mah. Atatürk Cad. No:123 Çankaya/ANKARA</li>
+                    <li><a href="tel:+903120000000"><i class="fa-solid fa-phone" style="color:var(--primary);"></i> +90 312 000 00 00</a></li>
+                    <li><a href="mailto:info@uzuntip.com"><i class="fa-solid fa-envelope" style="color:var(--primary);"></i> info@uzuntip.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Uzun Tıp Merkezi. Tüm hakları saklıdır. | KVKK Aydınlatma Metni</p>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // Token'ı JS değişkenine al
+        const csrfToken = '<%= csrfToken %>';
+
+        // Toast Bildirim Fonksiyonu
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark';
+            
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            // 4 saniye sonra sil
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => toast.remove(), 500);
+            }, 4000);
+        }
+
+        // Form Gönderme İşlemi
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.querySelector('.btn-send');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gönderiliyor...';
+            btn.disabled = true;
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'CSRF-Token': csrfToken
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                
+                if (result.success) {
+                    showToast("Mesajınız başarıyla iletildi!", "success");
+                    document.getElementById('contactForm').reset();
+                } else {
+                    showToast(result.message || "Bir hata oluştu.", "error");
+                }
+            } catch (err) {
+                showToast("Sunucu hatası!", "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
